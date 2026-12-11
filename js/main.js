@@ -1,37 +1,24 @@
-// Epic messy code Baby !!
-// Epic messy code Baby !!
-// Epic messy code Baby !!
-// Epic messy code Baby !!
-// Epic messy code Baby !!
-// Epic messy code Baby !!
+// Epic messy code Baby !! (Now with 100% more Nut Supremacy)
+// Nut Simulator 2.0 - Final Upgraded Script
 
 var nuts = 0;
 var maxNuts = 0;
-var nutKids = 0;
-var nutBoys = 0;
-var nutBoyBonuses = 0;
-var nutMen = 0;
-var nutFarms = 0;
-var nutFactories = 0;
-var nutBanks = 0;
-var nutEmpires = 0;
-var nutWorldControls = 0;
-var nutGalacticReigns = 0;
-var deezNutGuys = 0;
-var nutTimeTravels = 0;
-var nutUniversalDominations = 0;
-var nutGods = 0;
-var nutAfterlives = 0;
+var totalNutsEarned = 0;
+var totalClicks = 0;
+var totalBuildingsOwned = 0;
+var totalUpgradesPurchased = 0;
+var highestNutsPerSec = 0;
+var highestClickDamage = 0;
+var playTimeSeconds = 0;
+
 var clickDamage = 1;
 var clickUpgrades = 0;
 var clickUpgrades2 = 0;
 var clickUpgrades3 = 0;
 var allUpgrades = 0;
-var h = 0;
-var m = 0;
-var s = 0;
-s = checkTime(s);
-m = checkTime(m);
+var nutBoyBonuses = 0;
+
+var h = 0, m = 0, s = 0;
 var pressed = false;
 var deleted = false;
 var landscape = true;
@@ -44,49 +31,28 @@ var levelMultiplier = 1;
 
 var bgNum = 1;
 var ranInvert = false;
-
 var prestigeGain = 0;
 
 var url = window.location.pathname;
 var page = url.substring(url.lastIndexOf('/') + 1);
 
-var nutKidCostNext = 0;
-var nutBoyCostNext = 0;
-var nutManCostNext = 0;
-var nutFarmCostNext = 0;
-var nutFactoryCostNext = 0;
-var nutBankCostNext = 0;
-var nutEmpireCostNext = 0;
-var nutWorldControlCostNext = 0;
-var nutGalacticReignCostNext = 0;
-var deezNutGuyCostNext = 0;
-var nutTimeTravelCostNext = 0;
-var nutUniversalDominationCostNext = 0;
-var nutGodCostNext = 0;
-var nutAfterlifeCostNext = 0;
+// New Features Globals
+var buyMode = "buy1";
+var luckyMode = false;
+var autoClickerUnlocked = false;
+var autoClickerEnabled = false;
+var rpsWinStreak = 0;
+var rpsHighestStreak = 0;
+var clicksPerSecond = 0;
 
-var nutBoyBonusCostNext = 0;
-var clickUpgradeCostNext = 0;
-var clickUpgrade2CostNext = 0;
-var allUpgradeCostNext = 0;
-var clickUpgrade3CostNext = 0;
+var goldenNutActive = false;
+var goldenNutTimeLeft = 0;
+var goldenNutMultiplier = 1;
 
-var nutKidDamage = 0.1;
-var nutBoyDamage = 1;
-var nutManDamage = 8;
-var nutFarmDamage = 47;
-var nutFactoryDamage = 260;
-var nutBankDamage = 1400;
-var nutEmpireDamage = 7800;
-var nutWorldControlDamage = 44000;
-var nutGalacticReignDamage = 260000;
-var deezNutGuyDamage = 1600000;
-var nutTimeTravelDamage = 10000000;
-var nutUniversalDominationDamage = 65000000;
-var nutGodDamage = 430000000;
-var nutAfterlifeDamage = 2900000000;
-var totalDamage = 0;
+var currentBuildingPage = 1;
+const totalBuildingPages = 5;
 
+// Audio
 var buyAudio = new Audio('audio/buy.wav');
 var cantBuyAudio = new Audio('audio/cantbuy.wav');
 var clickAudio = new Audio('audio/click.wav');
@@ -102,1848 +68,631 @@ var click2UpgradeShown = false;
 var click3UpgradeShown = false;
 var allUpgradeShown = false;
 
-music.play();
-music.loop=true;
-
-//
-CheckBackground();
-//
-
-function CheckBackground(){
-	if(maxNuts >= 0 && maxNuts <= 9){
-		bgNum = 1;
-	} else if (maxNuts >= 9 && maxNuts <= 99){
-		bgNum = 2;
-	} else if (maxNuts >= 99 && maxNuts <= 999){
-		bgNum = 3;
-	} else if (maxNuts >= 999 && maxNuts <= 9999){
-		bgNum = 4;
-	} else if (maxNuts >= 9999 && maxNuts <= 99999){
-		bgNum = 5;
-	} else if (maxNuts >= 99999 && maxNuts <= 999999){
-		bgNum = 6;
-	} else if (maxNuts >= 999999 && maxNuts <= 9999999){
-		bgNum = 7;
-	} else if (maxNuts >= 9999999 && maxNuts <= 99999999){
-		bgNum = 8;
-	} else if (maxNuts >= 99999999 && maxNuts <= 999999999){
-		bgNum = 9;
-	} else if (maxNuts >= 999999999 && maxNuts <= 9999999999){
-		bgNum = 10;
-	} else if (maxNuts >= 9999999999 && maxNuts <= 99999999999){
-		bgNum = 11;
-	} else if (maxNuts >= 99999999999 && maxNuts <= 999999999999){
-		bgNum = 12;
-	} else if (maxNuts >= 999999999999 && maxNuts <= 9999999999999){
-		bgNum = 13;
-	} else if (maxNuts >= 9999999999999 && maxNuts <= 99999999999999){
-		bgNum = 14;
-	} else if (maxNuts >= 99999999999999 && maxNuts <= 999999999999999){
-		bgNum = 15;
-	} else if (maxNuts >= 999999999999999 && maxNuts <= 9999999999999999){
-		bgNum = 16;
-	} else if (maxNuts >= 9999999999999999 && maxNuts <= 99999999999999999){
-		bgNum = 17;
-	} else if (maxNuts >= 99999999999999999 && maxNuts <= 999999999999999999){
-		bgNum = 18;
-	} else if (maxNuts >= 999999999999999999 && maxNuts <= 9999999999999999999){
-		bgNum = 19;
-	} else if (maxNuts >= 9999999999999999999 && maxNuts <= 99999999999999999999){
-		bgNum = 20;
-	} else if (maxNuts >= 99999999999999999999 && maxNuts <= 999999999999999999999){
-		bgNum = 21;
-	} else if (maxNuts >= 999999999999999999999){
-		if(ranInvert == false){
-			ranInvert = true;
-			setTimeout(function (){
-					document.body.style.transition="0.3s"
-				document.body.style.filter="invert(1) brightness(3)";
-				document.body.style.backgroundImage="url()";
-				setTimeout(function (){
-					document.body.style.transition="1s"
-					document.body.style.filter="invert(0) brightness(1)"
-				}, 1000);
-			}, 200);
-		}
-		bgNum = 22;
-	}
-	document.body.style.backgroundImage = "url('images/nuts/"+bgNum+".jpg')";
-}
-
-function stopAudio(audio){
-		audio.pause();
-		audio.currentTime = 0;
-}
-
-function toggleAudio(){
-	if(!audioMuted){
-		clickAudio.muted = true;
-		buyAudio.muted = true;
-		cantBuyAudio.muted = true;
-		menuAudio.muted = true;
-		audioMuted = true;
-	} else {
-		clickAudio.muted = false;
-		buyAudio.muted = false;
-		menuAudio.muted = false;
-		cantBuyAudio.muted = false;
-		audioMuted = false;
-	}
-}
-
-function toggleMusic(){
-	if(!musicMuted){
-		music.muted = true;
-		musicMuted = true;
-	} else {
-		music.muted = false;
-		musicMuted = false;
-	}
-}
-
-function kFormatter(num) {
-    if(num > 999 && num < 999999){
-		num = num/1000;
-		return round(num) + "k";
-	} else if (num < 1000){
-		return num;
-	} else if (num >= 1000000 && num < 1000000000){
-		num = num/1000000;
-		return round(num) + "m";
-	} else if (num >= 1000000000 && num < 1000000000000){
-		num = num/1000000000;
-		return round(num) + "b";
-	} else if (num >= 1000000000000 && num < 1000000000000000){
-		num = num/1000000000000;
-		return round(num) + "t";
-	} else if (num >= 1000000000000000 && num < 1000000000000000000){
-		num = num/1000000000000000;
-		return round(num) + " quadrillion";
-	} else if (num >= 1000000000000000000 && num < 1000000000000000000000){
-		num = num/1000000000000000000;
-		return round(num) + " quintillion";
-	}else if (num >= 1000000000000000000000){
-		num = num/1000000000000000000000;
-		return round(num) + " sextillion";
-	}
-}
-
-function round(input){
-    var output = Math.round(input * 100)/100;
-	return output;
-}
-
-function clickOnButton(){
-	if(!pressed){
-		stopAudio(clickAudio);
-		clickAudio.play();
-		GreyOutButtons();
-		nuts = round(nuts + clickDamage);
-		xp++;
-		UpdateLevel();
-		document.getElementById("nuts").innerHTML = kFormatter(round(nuts));
-		document.getElementById('nutsGamble').innerHTML = round(nuts);
-		document.title = ""+nuts+" nuts";
-		CheckAmounts();
-		pressed = true;
-		if(maxNuts <= nuts){
-			maxNuts = nuts;
-		}
-		CheckBackground();
-	}
-}
-
-function clickAnimation() {
-    document.getElementById("amountAdded").innerHTML = "+" + kFormatter(clickDamage);
-	var middleNut = document.getElementById("middleNut");
-	var amountAdded = document.getElementById("amountAdded");
-	var middleNutCounter = document.getElementById("middleNutCounter");
-
-	setTimeout(function (){
-		middleNut.style.webkitAnimationName = "growStart";
-		middleNut.style.webkitAnimationDuration = "0.08s";
-		middleNut.style.webkitAnimationFillMode = "forwards";
-
-		amountAdded.style.webkitAnimationName = "grow2Start";
-		amountAdded.style.webkitAnimationDuration = "0.08s";
-		amountAdded.style.webkitAnimationFillMode = "forwards";
-
-		middleNutCounter.style.webkitAnimationName = "grow3Start";
-		middleNutCounter.style.webkitAnimationDuration = "0.08s";
-		middleNutCounter.style.webkitAnimationFillMode = "forwards";
-	}, 0);
-}
-
-function releaseAnimation() {
-	var middleNut = document.getElementById("middleNut");
-	var amountAdded = document.getElementById("amountAdded");
-	var middleNutCounter = document.getElementById("middleNutCounter");
-
-	setTimeout(function (){
-		middleNut.style.webkitAnimationName = "grow";
-		middleNut.style.webkitAnimationDuration = "0.3s";
-		middleNut.style.webkitAnimationFillMode = "";
-
-		amountAdded.style.webkitAnimationName = "grow2";
-		amountAdded.style.webkitAnimationDuration = "0.3s";
-		amountAdded.style.webkitAnimationFillMode = "";
-
-		middleNutCounter.style.webkitAnimationName = "grow3";
-		middleNutCounter.style.webkitAnimationDuration = "0.3s";
-		middleNutCounter.style.webkitAnimationFillMode = "";
-	}, 30);
-}
-
-function nutClick(number){
-    nuts = round(nuts + number);
-	document.getElementById("nuts").innerHTML = kFormatter(round(nuts));
-	document.getElementById('nutsGamble').innerHTML = round(nuts);
-	document.title = kFormatter(nuts) + " nuts";
-	CheckAmounts();
-	GreyOutButtons();
-	if(maxNuts <= nuts){
-		maxNuts = nuts;
-	}
-	CheckBackground();
-}
-
-//click every second and run animation
-window.setInterval(function(){
-	nutClick(totalDamage);
-
-	if(totalDamage >= 0.1){
-		xp += 0.5;
-		UpdateLevel();
-	}
-
-	document.title = kFormatter(nuts) + " nuts";
-
-	var addedNuts = document.getElementById("addedNuts");
-	if(totalDamage >= 1){
-		window.setTimeout(function ()
-		{
-			addedNuts.style.webkitAnimationName = "fadeOut";
-			addedNuts.style.webkitAnimationDuration = "0.5s";
-			addedNuts.addEventListener("animationend", function(){addedNuts.style.webkitAnimationName = "";}, false);
-		}, 0);
-	}
-
-}, 1000);
-
-
-//increase time
-window.setInterval(function(){
-	s++;
-    s = checkTime(s);
-	if(s >= 60){
-		m++;
-		s = 0;
-		s = checkTime(s);
-		m = checkTime(m);
-	}
-	if(m >= 60){
-		h++;
-		m = 0;
-		m = checkTime(m);
-		h = checkTime(h);
-	}
-    document.getElementById('time').innerHTML = "played for " + h + ":" + m + ":" + s;
-}, 1000);
-
-function checkTime(i) {
-    if (i < 10) {i = "0" + i};
-    return i;
-}
-
-function buy(building){
-	switch (building){
-		case "nutKid":
-			var nutKidCost = Math.floor(15 * Math.pow(1.1,nutKids));
-			if(nuts >= nutKidCost){
-				nutKids = nutKids + 1;
-				nuts = nuts - nutKidCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutBoy":
-			var nutBoyCost = Math.floor(50 * Math.pow(1.1,nutBoys));
-			if(nuts >= nutBoyCost){
-				nutBoys = nutBoys + 1;
-				nuts = nuts - nutBoyCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "buyNutBoyBonus":
-			var nutBoyBonusCost = Math.floor(100 * Math.pow(5,nutBoyBonuses));
-			if(nutBoyBonuses < 5){
-				if(nuts >= nutBoyBonusCost){
-					nutBoyBonuses = nutBoyBonuses + 1;
-					nuts = nuts - nutBoyBonusCost;
-					UpdateValues();
-					nutBoyDamage = nutBoyDamage * 2 + prestigeGain;
-					UpdateDamage();
-					UpdateCosts();
-					stopAudio(buyAudio);
-					buyAudio.play();
-					xp += 0.5;
-					UpdateLevel();
-				} else {
-					stopAudio(cantBuyAudio);
-					cantBuyAudio.play();
-				}
-			}
-		break;
-
-		case "x2Click":
-			var clickCost = Math.floor(300 * Math.pow(2,clickUpgrades));
-			if(nuts >= clickCost){
-				clickUpgrades = clickUpgrades + 1
-				nuts = nuts - clickCost;
-				UpdateValues();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "clickUpgrade2":
-			var clickCost2 = Math.floor(5000 * Math.pow(2,clickUpgrades2));
-			if(nuts >= clickCost2){
-				clickUpgrades2 = clickUpgrades2 + 1;
-				nuts = nuts - clickCost2;
-				UpdateValues();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "clickUpgrade3":
-			var clickCost3 = Math.floor(500000 * Math.pow(2,clickUpgrades3));
-			if(nuts >= clickCost3){
-				clickUpgrades3 = clickUpgrades3 + 1;
-				nuts = nuts - clickCost3;
-				UpdateValues();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutMan":
-			var nutManCost = Math.floor(1000 * Math.pow(1.1,nutMen));
-			if(nuts >= nutManCost){
-				nutMen = nutMen + 1;
-				nuts = nuts - nutManCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutFarm":
-			var nutFarmCost = Math.floor(13000 * Math.pow(1.1,nutFarms));
-			if(nuts >= nutFarmCost){
-				nutFarms = nutFarms + 1;
-				nuts = nuts - nutFarmCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "allUpgrade":
-			var allUpgradeCost = Math.floor(100000 * Math.pow(5,allUpgrades));
-			if(allUpgrades < 5){
-				if(nuts >= allUpgradeCost){
-					allUpgrades = allUpgrades + 1;
-					nuts = nuts - allUpgradeCost;
-					nutKidDamage = nutKidDamage * 2 + prestigeGain;
-					nutBoyDamage = nutBoyDamage * 2 + prestigeGain;
-					nutManDamage = nutManDamage * 2 + prestigeGain;
-					nutFarmDamage = nutFarmDamage * 2 + prestigeGain;
-					nutFactoryDamage = nutFactoryDamage * 2 + prestigeGain;
-					nutBankDamage = nutBankDamage * 2 + prestigeGain;
-					nutEmpireDamage = nutEmpireDamage * 2 + prestigeGain;
-					nutWorldControlDamage = nutWorldControlDamage * 2 + prestigeGain;
-					nutGalacticReignDamage = nutGalacticReignDamage * 2 + prestigeGain;
-					deezNutGuyDamage = deezNutGuyDamage * 2 + prestigeGain;
-					nutTimeTravelDamage = nutTimeTravelDamage * 2 + prestigeGain;
-					nutUniversalDominationDamage = nutUniversalDominationDamage * 2 + prestigeGain;
-					nutGodDamage = nutGodDamage * 2 + prestigeGain;
-					nutAfterlifeDamage = nutAfterlifeDamage * 2 + prestigeGain;
-					UpdateValues();
-					UpdateDamage();
-					UpdateCosts();
-					stopAudio(buyAudio);
-					buyAudio.play();
-					xp += 0.5;
-					UpdateLevel();
-				} else {
-					stopAudio(cantBuyAudio);
-					cantBuyAudio.play();
-				}
-			}
-		break;
-
-		case "nutFactory":
-			var nutFactoryCost = Math.floor(150000 * Math.pow(1.1,nutFactories));
-			if(nuts >= nutFactoryCost){
-				nutFactories = nutFactories + 1;
-				nuts = nuts - nutFactoryCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutBank":
-			var nutBankCost = Math.floor(1400000 * Math.pow(1.1,nutBanks));
-			if(nuts >= nutBankCost){
-				nutBanks = nutBanks + 1;
-				nuts = nuts - nutBankCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutEmpire":
-			var nutEmpireCost = Math.floor(20000000 * Math.pow(1.1,nutEmpires));
-			if(nuts >= nutEmpireCost){
-				nutEmpires = nutEmpires + 1;
-				nuts = nuts - nutEmpireCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutWorldControl":
-			var nutWorldControlCost = Math.floor(330000000 * Math.pow(1.1,nutWorldControls));
-			if(nuts >= nutWorldControlCost){
-				nutWorldControls = nutWorldControls + 1;
-				nuts = nuts - nutWorldControlCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutGalacticReign":
-			var nutGalacticReignCost = Math.floor(1500000000 * Math.pow(1.1,nutGalacticReigns));
-			if(nuts >= nutGalacticReignCost){
-				nutGalacticReigns = nutGalacticReigns + 1;
-				nuts = nuts - nutGalacticReignCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "deezNutGuy":
-			var deezNutGuyCost = Math.floor(75000000000 * Math.pow(1.1,deezNutGuys));
-			if(nuts >= deezNutGuyCost){
-				deezNutGuys = deezNutGuys + 1;
-				nuts = nuts - deezNutGuyCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutTimeTravel":
-			var nutTimeTravelCost = Math.floor(1000000000000 * Math.pow(1.1,nutTimeTravels));
-			if(nuts >= nutTimeTravelCost){
-				nutTimeTravels = nutTimeTravels + 1;
-				nuts = nuts - nutTimeTravelCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutUniversalDomination":
-			var nutUniversalDominationCost = Math.floor(40000000000000 * Math.pow(1.1,nutUniversalDominations));
-			if(nuts >= nutUniversalDominationCost){
-				nutUniversalDominations = nutUniversalDominations + 1;
-				nuts = nuts - nutUniversalDominationCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutGod":
-			var nutGodCost = Math.floor(170000000000000 * Math.pow(1.1,nutGods));
-			if(nuts >= nutGodCost){
-				nutGods = nutGods + 1;
-				nuts = nuts - nutGodCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-
-		case "nutAfterlife":
-			var nutAfterlifeCost = Math.floor(2000000000000000 * Math.pow(1.1,nutAfterlives));
-			if(nuts >= nutAfterlifeCost){
-				nutAfterlives = nutAfterlives + 1;
-				nuts = nuts - nutAfterlifeCost;
-				UpdateValues();
-				UpdateDamage();
-				UpdateCosts();
-				stopAudio(buyAudio);
-				buyAudio.play();
-				xp += 0.5;
-				UpdateLevel();
-			} else {
-				stopAudio(cantBuyAudio);
-				cantBuyAudio.play();
-			}
-		break;
-	}
-	UpdateValues();
-	GreyOutButtons();
-	Save();
-	if(page != "mobile.html"){
-		document.getElementById('upgrades').style.display = "";
-		document.getElementById('damage').style.display = "";
-		document.getElementById('clickBonusText').style.display = "";
-		document.getElementById('line2').style.display = "";
-
-		var leftpanel = document.getElementsByClassName("item2")[0];
-		leftpanel.style.padding = "1vw 1.5vw";
-	}
-}
-
-window.setInterval(function(){
-
-	Save();
-
-}, 5000);
-
-function showMenu() {
-	var menu = document.getElementById('menu');
-	if(page != "mobile.html"){
-		if(menu.style.opacity < "1"){
-			menu.style.pointerEvents = "auto";
-			menu.style.opacity = "1";
-			menu.style.left = "8vw";
-			document.getElementById('menuButton').style.cursor = "pointer";
-			document.getElementById('menuButton2').style.cursor = "pointer";
-			document.getElementById('menuButton3').style.cursor = "pointer";
-			document.getElementById('menuButton').disabled = false;
-			document.getElementById('menuButton2').disabled = false;
-			document.getElementById('menuButton3').disabled = false;
-		} else {
-			menu.style.left = "6.5vw";
-			menu.style.opacity = "0";
-			menu.style.pointerEvents = "none";
-			document.getElementById('menuButton').style.cursor = "default";
-			document.getElementById('menuButton2').style.cursor = "default";
-			document.getElementById('menuButton3').style.cursor = "default";
-			document.getElementById('menuButton').disabled = true;
-			document.getElementById('menuButton2').disabled = true;
-			document.getElementById('menuButton3').disabled = true;
-		}
-	} else {
-		if(menu.style.opacity < "1"){
-			menu.style.opacity = "1";
-			menu.style.height = "30px";
-			menu.style.left = "25vw";
-			document.getElementById('menuButton').style.cursor = "pointer";
-			document.getElementById('menuButton2').style.cursor = "pointer";
-			document.getElementById('menuButton3').style.cursor = "pointer";
-			document.getElementById('menuButton').disabled = false;
-			document.getElementById('menuButton2').disabled = false;
-			document.getElementById('menuButton3').disabled = false;
-		} else {
-			menu.style.opacity = "0";
-			menu.style.height = "0px";
-			menu.style.left = "17vw";
-			document.getElementById('menuButton').style.cursor = "default";
-			document.getElementById('menuButton2').style.cursor = "default";
-			document.getElementById('menuButton3').style.cursor = "default";
-			document.getElementById('menuButton').disabled = true;
-			document.getElementById('menuButton2').disabled = true;
-			document.getElementById('menuButton3').disabled = true;
-		}
-	}
-}
-
-function showMenuOld() {
-	var menu = document.getElementById('menu')
-    if(menu.style.display === 'none') {
-        menu.style.display = 'inline';
-    } else {
-        menu.style.display = 'none';
-    }
-}
-
-function showAllBuildings(){
-	var prestige = document.getElementById("prestige");
-	var leveldivmobile = document.getElementById("leveldivmobile");
-	var buildingMenu = document.getElementsByClassName("item1")[0];
-	var upgradeMenu = document.getElementsByClassName("item2")[0];
-	var gambling = document.getElementById("gambling");
-	if(buildingMenu.style.width < "100px"){
-		buildingMenu.style.height = "73%";
-    	buildingMenu.style.width = "80%";
-		buildingMenu.style.padding = "15px 15px";
-
-		//close other menu if open
-    	upgradeMenu.style.height = "0px";
-    	upgradeMenu.style.width = "0px";
-		upgradeMenu.style.padding = "0px 0px 0px 0px";
-
-		gambling.style.height = "0px";
-		gambling.style.width = "0px";
-		gambling.style.padding = "0px 0px 0px 0px";
-
-		prestige.style.height = "0px";
-		prestige.style.width = "0px";
-		prestige.style.padding = "0px 0px 0px 0px";
-
-		leveldivmobile.style.height = "0px";
-		leveldivmobile.style.width = "0px";
-		leveldivmobile.style.padding = "0px 0px 0px 0px";
-
-		//show scroll after animation done
-		setTimeout(function (){
-			buildingMenu.style.overflow = "auto";
-		}, 500);
-    } else {
-    	buildingMenu.style.height = "0px";
-    	buildingMenu.style.width = "0px";
-		buildingMenu.style.padding = "0px 0px 0px 0px";
-
-		buildingMenu.style.overflow = "hidden";
-    }
-}
-
-function showAllUpgrades(){
-	var prestige = document.getElementById("prestige");
-	var leveldivmobile = document.getElementById("leveldivmobile");
-	var buildingMenu = document.getElementsByClassName("item1")[0];
-	var upgradeMenu = document.getElementsByClassName("item2")[0];
-	var gambling = document.getElementById("gambling");
-	if(upgradeMenu.style.width < "100px"){
-		upgradeMenu.style.height = "73%";
-    	upgradeMenu.style.width = "80%";
-		upgradeMenu.style.padding = "15px 15px";
-
-		//close other menu if open
-    	buildingMenu.style.height = "0px";
-    	buildingMenu.style.width = "0px";
-		buildingMenu.style.padding = "0px 0px 0px 0px";
-
-		gambling.style.height = "0px";
-		gambling.style.width = "0px";
-		gambling.style.padding = "0px 0px 0px 0px";
-
-		prestige.style.height = "0px";
-		prestige.style.width = "0px";
-		prestige.style.padding = "0px 0px 0px 0px";
-
-		leveldivmobile.style.height = "0px";
-		leveldivmobile.style.width = "0px";
-		leveldivmobile.style.padding = "0px 0px 0px 0px";
-
-		//show scroll after animation done
-		setTimeout(function (){
-			buildingMenu.style.overflow = "auto";
-		}, 500);
-
-    } else {
-    	upgradeMenu.style.height = "0px";
-    	upgradeMenu.style.width = "0px";
-		upgradeMenu.style.padding = "0px 0px 0px 0px";
-
-		buildingMenu.style.overflow = "hidden";
-    }
-}
-
-function NewUpgrade(){
-	var newUpgrade = document.getElementById("newUpgrade");
-	if(newUpgrade.style.width < "100px"){
-		newUpgrade.style.width = "42%";
-    } else {
-		newUpgrade.style.width = "0px";
-    }
-}
-
-function uploadHover(){
-	var uploadLabel = document.getElementById("uploadLabel");
-	var uploadIcon = document.getElementById("uploadIcon");
-	uploadLabel.style.height = "50px";
-    uploadLabel.style.width = "370px";
-	uploadIcon.style.top = "10%";
-}
-
-function uploadLeave(){
-	var uploadLabel = document.getElementById("uploadLabel");
-    uploadLabel.style.height = "40px";
-    uploadLabel.style.width = "25px";
-	uploadIcon.style.top = "5%";
-}
-
-function ShowGambling(){
-	var gambling = document.getElementById("gambling");
-	var prestige = document.getElementById("prestige");
-	var leveldivmobile = document.getElementById("leveldivmobile");
-	var buildingMenu = document.getElementsByClassName("item1")[0];
-	var upgradeMenu = document.getElementsByClassName("item2")[0];
-	if(page != "mobile.html"){
-
-			stopAudio(menuAudio);
-			menuAudio.play();
-		if(gambling.style.width < "100px"){
-			gambling.style.height = "80%";
-			gambling.style.width = "20%";
-			gambling.style.padding = "15px 15px 15px 15px";
-
-			//show scroll after animation done
-			setTimeout(function (){
-				gambling.style.overflow = "auto";
-			}, 300);
-
-		} else {
-			gambling.style.height = "0px";
-			gambling.style.width = "0px";
-			gambling.style.padding = "0px 0px 0px 0px";
-
-			gambling.style.overflow = "hidden";
-		}
-	} else {
-		if(gambling.style.width < "100px"){
-			gambling.style.height = "73%";
-			gambling.style.width = "80%";
-			gambling.style.padding = "15px 15px";
-
-			upgradeMenu.style.height = "0px";
-			upgradeMenu.style.width = "0px";
-			upgradeMenu.style.padding = "0px 0px 0px 0px";
-
-			buildingMenu.style.height = "0px";
-			buildingMenu.style.width = "0px";
-			buildingMenu.style.padding = "0px 0px 0px 0px";
-
-			prestige.style.height = "0px";
-			prestige.style.width = "0px";
-			prestige.style.padding = "0px 0px 0px 0px";
-
-			leveldivmobile.style.height = "0px";
-			leveldivmobile.style.width = "0px";
-			leveldivmobile.style.padding = "0px 0px 0px 0px";
-
-			//show scroll after animation done
-			setTimeout(function (){
-				gambling.style.overflow = "auto";
-			}, 500);
-		} else {
-			gambling.style.height = "0px";
-			gambling.style.width = "0px";
-			gambling.style.padding = "0px 0px 0px 0px";
-
-			gambling.style.overflow = "hidden";
-		}
-	}
-}
-
-function ShowLevel(){
-	var prestige = document.getElementById("prestige");
-	var levelDiv = document.getElementById("leveldivmobile");
-	var buildingMenu = document.getElementsByClassName("item1")[0];
-	var upgradeMenu = document.getElementsByClassName("item2")[0];
-	document.getElementById("prestigeLevel").innerHTML = level;
-	document.getElementById("prestigeDamage").innerHTML = totalDamage;
-	document.getElementById("prestigeGain").innerHTML = round((level * 10000 + nutKids * nutKidDamage + nutMen * nutManDamage + nutFarms * nutFarmDamage + nutFactories * nutFactoryDamage + nutBanks * nutBankDamage + nutEmpires * nutEmpireDamage + nutWorldControls * nutWorldControlDamage+ nutGalacticReigns * nutGalacticReignDamage + deezNutGuys * deezNutGuyDamage + nutTimeTravels * nutTimeTravelDamage + nutUniversalDominations * nutUniversalDominationDamage + nutGods * nutGodDamage + nutAfterlives * nutAfterlifeDamage)/10000000);
-
-	if(page == "mobile.html"){
-		if(levelDiv.style.width < "100px"){
-			levelDiv.style.height = "73%";
-			levelDiv.style.width = "80%";
-			levelDiv.style.padding = "15px 15px";
-
-			upgradeMenu.style.height = "0px";
-			upgradeMenu.style.width = "0px";
-			upgradeMenu.style.padding = "0px 0px 0px 0px";
-
-			buildingMenu.style.height = "0px";
-			buildingMenu.style.width = "0px";
-			buildingMenu.style.padding = "0px 0px 0px 0px";
-
-			prestige.style.height = "0px";
-			prestige.style.width = "0px";
-			prestige.style.padding = "0px 0px 0px 0px";
-
-			gambling.style.height = "0px";
-			gambling.style.width = "0px";
-			gambling.style.padding = "0px 0px 0px 0px";
-
-			//show scroll after animation done
-			setTimeout(function (){
-				levelDiv.style.overflow = "auto";
-			}, 500);
-		} else {
-			levelDiv.style.height = "0px";
-			levelDiv.style.width = "0px";
-			levelDiv.style.padding = "0px 0px 0px 0px";
-
-			levelDiv.style.overflow = "hidden";
-		}
-	}
-}
-
-
-/*
-function ShowChangelog(){
-	var changelog = document.getElementById("changelog");
-	var buildingMenu = document.getElementsByClassName("item1")[0];
-	var upgradeMenu = document.getElementsByClassName("item2")[0];
-	if(page != "mobile.html"){
-			stopAudio(menuAudio);
-			menuAudio.play();
-		if(changelog.style.width < "100px"){
-			changelog.style.height = "80%";
-			changelog.style.width = "20%";
-			changelog.style.padding = "15px 15px 15px 15px";
-
-			//show scroll after animation done
-			setTimeout(function (){
-				changelog.style.overflow = "auto";
-			}, 300);
-
-		} else {
-			changelog.style.height = "0px";
-			changelog.style.width = "0px";
-			changelog.style.padding = "0px 0px 0px 0px";
-
-			changelog.style.overflow = "hidden";
-		}
-	} else {
-		if(changelog.style.width < "100px"){
-			changelog.style.height = "73%";
-			changelog.style.width = "80%";
-			changelog.style.padding = "15px 15px";
-
-			upgradeMenu.style.height = "0px";
-			upgradeMenu.style.width = "0px";
-			upgradeMenu.style.padding = "0px 0px 0px 0px";
-
-			buildingMenu.style.height = "0px";
-			buildingMenu.style.width = "0px";
-			buildingMenu.style.padding = "0px 0px 0px 0px";
-
-			//show scroll after animation done
-			setTimeout(function (){
-				changelog.style.overflow = "auto";
-			}, 500);
-		} else {
-			changelog.style.height = "0px";
-			changelog.style.width = "0px";
-			changelog.style.padding = "0px 0px 0px 0px";
-
-			changelog.style.overflow = "hidden";
-		}
-	}
-}
-
-*/
-
-function ShowPrestige(){
-	var prestige = document.getElementById("prestige");
-	var leveldivmobile = document.getElementById("leveldivmobile");
-	var gambling = document.getElementById("gambling");
-	var buildingMenu = document.getElementsByClassName("item1")[0];
-	var upgradeMenu = document.getElementsByClassName("item2")[0];
-	document.getElementById("prestigeLevel").innerHTML = level;
-	document.getElementById("prestigeDamage").innerHTML = totalDamage;
-	document.getElementById("prestigeGain").innerHTML = round((level * 10000 + nutKids * nutKidDamage + nutMen * nutManDamage + nutFarms * nutFarmDamage + nutFactories * nutFactoryDamage + nutBanks * nutBankDamage + nutEmpires * nutEmpireDamage + nutWorldControls * nutWorldControlDamage+ nutGalacticReigns * nutGalacticReignDamage + deezNutGuys * deezNutGuyDamage + nutTimeTravels * nutTimeTravelDamage + nutUniversalDominations * nutUniversalDominationDamage + nutGods * nutGodDamage + nutAfterlives * nutAfterlifeDamage)/10000000);
-	
-	if(page != "mobile.html"){
-			stopAudio(menuAudio);
-			menuAudio.play();
-		if(prestige.style.width < "100px"){
-			prestige.style.height = "80%";
-			prestige.style.width = "20%";
-			prestige.style.padding = "15px 15px 15px 15px";
-
-			//show scroll after animation done
-		setTimeout(function (){
-			prestige.style.whiteSpace = "normal";
-		}, 350);
-
-		} else {
-			prestige.style.height = "0px";
-			prestige.style.width = "0px";
-			prestige.style.padding = "0px 0px 0px 0px";
-
-			prestige.style.whiteSpace = "nowrap";
-		}
-	} else {
-		if(prestige.style.width < "100px"){
-			prestige.style.height = "73%";
-			prestige.style.width = "80%";
-			prestige.style.padding = "15px 15px";
-
-			upgradeMenu.style.height = "0px";
-			upgradeMenu.style.width = "0px";
-			upgradeMenu.style.padding = "0px 0px 0px 0px";
-
-			buildingMenu.style.height = "0px";
-			buildingMenu.style.width = "0px";
-			buildingMenu.style.padding = "0px 0px 0px 0px";
-
-			gambling.style.height = "0px";
-			gambling.style.width = "0px";
-			gambling.style.padding = "0px 0px 0px 0px";
-
-			leveldivmobile.style.height = "0px";
-			leveldivmobile.style.width = "0px";
-			leveldivmobile.style.padding = "0px 0px 0px 0px";
-
-			//show scroll after animation done
-			setTimeout(function (){
-				prestige.style.overflow = "auto";
-			}, 500);
-		} else {
-			prestige.style.height = "0px";
-			prestige.style.width = "0px";
-			prestige.style.padding = "0px 0px 0px 0px";
-
-			prestige.style.overflow = "hidden";
-		}
-	}
-}
-
-function Prestige(){
-	var tempGain = round((level * 10000 + nutKids * nutKidDamage + nutMen * nutManDamage + nutFarms * nutFarmDamage + nutFactories * nutFactoryDamage + nutBanks * nutBankDamage + nutEmpires * nutEmpireDamage + nutWorldControls * nutWorldControlDamage+ nutGalacticReigns * nutGalacticReignDamage + deezNutGuys * deezNutGuyDamage + nutTimeTravels * nutTimeTravelDamage + nutUniversalDominations * nutUniversalDominationDamage + nutGods * nutGodDamage + nutAfterlives * nutAfterlifeDamage)/10000000);
-	if(tempGain >= 0.01){
-		if (confirm("are you sure you want to delete all progress and prestige with a " +  round(tempGain) + " nut bonus?")) {
-			deleted = true;
-			prestigeGain = prestigeGain + round((level * 10000 + nutKids * nutKidDamage + nutMen * nutManDamage + nutFarms * nutFarmDamage + nutFactories * nutFactoryDamage + nutBanks * nutBankDamage + nutEmpires * nutEmpireDamage + nutWorldControls * nutWorldControlDamage+ nutGalacticReigns * nutGalacticReignDamage + deezNutGuys * deezNutGuyDamage + nutTimeTravels * nutTimeTravelDamage + nutUniversalDominations * nutUniversalDominationDamage + nutGods * nutGodDamage + nutAfterlives * nutAfterlifeDamage)/10000000);
-			Save();
-			
-			deleted = true;
-			localStorage.removeItem("save");
-			UpdateValues();
-			setTimeout(function (){
-				location.reload();
-			}, 50);
-		}
-	}
-}
-
-//saving
-function Save(){
-	musicProgress = music.currentTime;
-  document.getElementById('saved').innerHTML = "saved";
-	setTimeout("document.getElementById('saved').innerHTML = ''", 800)
-	var save = {
-		'nuts': nuts,
-		'nutKids': nutKids,
-		'nutBoys': nutBoys,
-		'nutBoyBonuses': nutBoyBonuses,
-		'clickUpgrades': clickUpgrades,
-		'clickUpgrades2': clickUpgrades2,
-		'clickUpgrades3': clickUpgrades3,
-		'nutMen':  nutMen,
-		'nutFarms': nutFarms,
-		'allUpgrades': allUpgrades,
-		'nutFactories': nutFactories,
-		'nutBanks': nutBanks,
-		'nutEmpires': nutEmpires,
-		'nutWorldControls': nutWorldControls,
-		'nutGalacticReigns': nutGalacticReigns,
-		'deezNutGuys': deezNutGuys,
-		'nutTimeTravels': nutTimeTravels,
-		'nutUniversalDominations': nutUniversalDominations,
-		'nutGods': nutGods,
-		'nutAfterlives': nutAfterlives,
-		'totalDamage': totalDamage,
-		'audioMuted': audioMuted,
-		'musicMuted': musicMuted,
-		'musicProgress': musicProgress,
-		'nutBoyUpgradeShown': nutBoyUpgradeShown,
-		'clickUpgradeShown': clickUpgradeShown,
-		'click2UpgradeShown': click2UpgradeShown,
-		'click3UpgradeShown': click3UpgradeShown,
-		'allUpgradeShown': allUpgradeShown,
-		'level': level,
-		'xp': xp,
-		'nutKidDamage': nutKidDamage,
-		'nutBoyDamage': nutBoyDamage,
-		'nutManDamage': nutManDamage,
-		'nutFarmDamage': nutFarmDamage,
-		'nutFactoryDamage': nutFactoryDamage,
-		'nutBankDamage': nutBankDamage,
-		'nutEmpireDamage': nutEmpireDamage,
-		'nutWorldControlDamage': nutWorldControlDamage,
-		'nutGalacticReignDamage': nutGalacticReignDamage,
-		'deezNutGuyDamage': deezNutGuyDamage,
-		'nutTimeTravelDamage': nutTimeTravelDamage,
-		'nutUniversalDominationDamage': nutUniversalDominationDamage,
-		'nutGodDamage': nutGodDamage,
-		'nutAfterlifeDamage': nutAfterlifeDamage,
-		'maxNuts': maxNuts,
-		'ranInvert': ranInvert
-	}
-	localStorage.setItem("save",JSON.stringify(save));
-	var prestigeSave = {
-		'prestigeGain': prestigeGain,
-		's': s,
-		'm': m,
-		'h': h
-	}
-	localStorage.setItem("prestigeSave",JSON.stringify(prestigeSave));
-}
-
-function DeleteSave(){
-	if (confirm('are you sure you want to delete all progress')) {
-		deleted = true;
-		localStorage.removeItem("save");
-		localStorage.removeItem("prestigeSave");
-		localStorage.removeItem("timerSave");
-		UpdateValues();
-		setTimeout(function (){
-			location.reload();
-		}, 50);
-	}
-}
-
-function Load(){
-	//alert(localStorage.getItem("save"));
-	//alert(localStorage.getItem("prestigeSave"));
-	if(localStorage.getItem("save") !== null){
-		var savegame = JSON.parse(localStorage.getItem("save"));
-		if (typeof savegame.nuts !== "undefined") nuts = savegame.nuts;
-		if (typeof savegame.nutKids !== "undefined") nutKids = savegame.nutKids;
-		if (typeof savegame.nutBoys !== "undefined") nutBoys = savegame.nutBoys;
-		if (typeof savegame.nutBoyBonuses !== "undefined") nutBoyBonuses = savegame.nutBoyBonuses;
-		if (typeof savegame.clickUpgrades !== "undefined") clickUpgrades = savegame.clickUpgrades;
-		if (typeof savegame.clickUpgrades2 !== "undefined") clickUpgrades2 = savegame.clickUpgrades2;
-		if (typeof savegame.clickUpgrades3 !== "undefined") clickUpgrades3 = savegame.clickUpgrades3;
-		if (typeof savegame.nutMen !== "undefined") nutMen = savegame.nutMen;
-		if (typeof savegame.nutFarms !== "undefined") nutFarms = savegame.nutFarms;
-		if (typeof savegame.allUpgrades !== "undefined") allUpgrades = savegame.allUpgrades;
-		if (typeof savegame.nutFactories !== "undefined") nutFactories = savegame.nutFactories;
-		if (typeof savegame.nutBanks !== "undefined") nutBanks = savegame.nutBanks;
-		if (typeof savegame.nutEmpires !== "undefined") nutEmpires = savegame.nutEmpires;
-		if (typeof savegame.nutWorldControls !== "undefined") nutWorldControls = savegame.nutWorldControls;
-		if (typeof savegame.nutGalacticReigns !== "undefined") nutGalacticReigns = savegame.nutGalacticReigns;
-		if (typeof savegame.deezNutGuys !== "undefined") deezNutGuys = savegame.deezNutGuys;
-		if (typeof savegame.nutTimeTravels !== "undefined") nutTimeTravels = savegame.nutTimeTravels;
-		if (typeof savegame.nutUniversalDominations !== "undefined") nutUniversalDominations = savegame.nutUniversalDominations;
-		if (typeof savegame.nutGods !== "undefined") nutGods = savegame.nutGods;
-		if (typeof savegame.nutAfterlives !== "undefined") nutAfterlives = savegame.nutAfterlives;
-		if (typeof savegame.timeSinceStart !== "undefined") timeSinceStart = savegame.timeSinceStart;
-		if (typeof savegame.totalDamage !== "undefined") totalDamage = savegame.totalDamage;
-		if (typeof savegame.audioMuted !== "undefined") audioMuted = savegame.audioMuted;
-		if (typeof savegame.musicMuted !== "undefined") musicMuted = savegame.musicMuted;
-		if (typeof savegame.musicProgress !== "undefined") musicProgress = savegame.musicProgress;
-		if (typeof savegame.nutBoyUpgradeShown !== "undefined") nutBoyUpgradeShown = savegame.nutBoyUpgradeShown;
-		if (typeof savegame.clickUpgradeShown !== "undefined") clickUpgradeShown = savegame.clickUpgradeShown;
-		if (typeof savegame.click2UpgradeShown !== "undefined") click2UpgradeShown = savegame.click2UpgradeShown;
-		if (typeof savegame.click3UpgradeShown !== "undefined") click2UpgradeShown = savegame.click3UpgradeShown;
-		if (typeof savegame.allUpgradeShown !== "undefined") allUpgradeShown = savegame.allUpgradeShown;
-		if (typeof savegame.level !== "undefined") level = savegame.level;
-		if (typeof savegame.xp !== "undefined") xp = savegame.xp;
-		if (typeof savegame.nutKidDamage !== "undefined") nutKidDamage = savegame.nutKidDamage;
-		if (typeof savegame.nutBoyDamage !== "undefined") nutBoyDamage = savegame.nutBoyDamage;
-		if (typeof savegame.nutManDamage !== "undefined") nutManDamage = savegame.nutManDamage;
-		if (typeof savegame.nutFarmDamage !== "undefined") nutFarmDamage = savegame.nutFarmDamage;
-		if (typeof savegame.nutFactoryDamage !== "undefined") nutFactoryDamage = savegame.nutFactoryDamage;
-		if (typeof savegame.nutBankDamage !== "undefined") nutBankDamage = savegame.nutBankDamage;
-		if (typeof savegame.nutEmpireDamage !== "undefined") nutEmpireDamage = savegame.nutEmpireDamage;
-		if (typeof savegame.nutWorldControlDamage !== "undefined") nutWorldControlDamage = savegame.nutWorldControlDamage;
-		if (typeof savegame.nutGalacticReignDamage !== "undefined") nutGalacticReignDamage = savegame.nutGalacticReignDamage;
-		if (typeof savegame.deezNutGuyDamage !== "undefined") deezNutGuyDamage = savegame.deezNutGuyDamage;
-		if (typeof savegame.nutTimeTravelDamage !== "undefined") nutTimeTravelDamage = savegame.nutTimeTravelDamage;
-		if (typeof savegame.nutUniversalDominationDamage !== "undefined") nutUniversalDominationDamage = savegame.nutUniversalDominationDamage;
-		if (typeof savegame.nutGodDamage !== "undefined") nutGodDamage = savegame.nutGodDamage;
-		if (typeof savegame.nutAfterlifeDamage !== "undefined") nutAfterlifeDamage = savegame.nutAfterlifeDamage;
-		if (typeof savegame.maxNuts !== "undefined") maxNuts = savegame.maxNuts;
-		if (typeof savegame.ranInvert !== "undefined") ranInvert = savegame.ranInvert;
-	}
-
-	if (localStorage.getItem("prestigeSave") !== null) {
-		var prestigeSavegame = JSON.parse(localStorage.getItem("prestigeSave"));
-		prestigeGain = prestigeSavegame.prestigeGain;
-		s = prestigeSavegame.s;
-		m = prestigeSavegame.m;
-		h = prestigeSavegame.h;
-			document.getElementById('prestigeGainText').innerHTML = kFormatter(round(prestigeGain));
-	}
-
-	Save();
-
-  document.getElementById('time').innerHTML = "played for " + h + ":" + m + ":" + s;
-	UpdateValues();
-	UpdateCosts();
-	UpdateLevel();
-}
-
-function GreyOutButtons(){
-	if(nuts < nutKidCostNext){
-		document.getElementsByClassName('buyNutKid')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutKidCostNext){
-		document.getElementsByClassName('buyNutKid')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutBoyCostNext){
-		document.getElementsByClassName('buyNutBoy')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutBoyCostNext){
-		document.getElementsByClassName('buyNutBoy')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutManCostNext){
-		document.getElementsByClassName('buyNutMan')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutManCostNext){
-		document.getElementsByClassName('buyNutMan')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutFarmCostNext){
-		document.getElementsByClassName('buyNutFarm')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutFarmCostNext){
-		document.getElementsByClassName('buyNutFarm')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutFactoryCostNext){
-		document.getElementsByClassName('buyNutFactory')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutFactoryCostNext){
-		document.getElementsByClassName('buyNutFactory')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutBankCostNext){
-		document.getElementsByClassName('buyNutBank')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutBankCostNext){
-		document.getElementsByClassName('buyNutBank')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutEmpireCostNext){
-		document.getElementsByClassName('buyNutEmpire')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutEmpireCostNext){
-		document.getElementsByClassName('buyNutEmpire')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutWorldControlCostNext){
-		document.getElementsByClassName('buyNutWorldControl')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutWorldControlCostNext){
-		document.getElementsByClassName('buyNutWorldControl')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutGalacticReignCostNext){
-		document.getElementsByClassName('buyNutGalacticReign')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutGalacticReignCostNext){
-		document.getElementsByClassName('buyNutGalacticReign')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < deezNutGuyCostNext){
-		document.getElementsByClassName('buyDeezNutGuy')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= deezNutGuyCostNext){
-		document.getElementsByClassName('buyDeezNutGuy')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutTimeTravelCostNext){
-		document.getElementsByClassName('buyNutTimeTravel')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutTimeTravelCostNext){
-		document.getElementsByClassName('buyNutTimeTravel')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutUniversalDominationCostNext){
-		document.getElementsByClassName('buyNutUniversalDomination')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutUniversalDominationCostNext){
-		document.getElementsByClassName('buyNutUniversalDomination')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutGodCostNext){
-		document.getElementsByClassName('buyNutGod')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutGodCostNext){
-		document.getElementsByClassName('buyNutGod')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutAfterlifeCostNext){
-		document.getElementsByClassName('buyNutAfterlife')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutAfterlifeCostNext){
-		document.getElementsByClassName('buyNutAfterlife')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < nutBoyBonusCostNext){
-		document.getElementsByClassName('buyNutBoyBonus')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= nutBoyBonusCostNext){
-		document.getElementsByClassName('buyNutBoyBonus')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < clickUpgradeCostNext){
-		document.getElementsByClassName('buyClick')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= clickUpgradeCostNext){
-		document.getElementsByClassName('buyClick')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < clickUpgrade2CostNext){
-		document.getElementsByClassName('buyClick2')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= clickUpgrade2CostNext){
-		document.getElementsByClassName('buyClick2')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < clickUpgrade3CostNext){
-		document.getElementsByClassName('buyClick3')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= clickUpgrade3CostNext){
-		document.getElementsByClassName('buyClick3')[1].style.webkitFilter = "";
-	}
-
-	if(nuts < allUpgradeCostNext){
-		document.getElementsByClassName('buyAllUpgrade')[1].style.webkitFilter = "brightness(70%)";
-	} else if (nuts >= allUpgradeCostNext){
-		document.getElementsByClassName('buyAllUpgrade')[1].style.webkitFilter = "";
-	}
-	
-	if(nutBoyBonuses >= 5){
-		document.getElementsByClassName('buyNutBoyBonus')[1].style.webkitFilter = "brightness(60%)";
-		document.getElementById('nutBoyBonusCost').innerHTML = "<b>sold out</b>";
-	}
-	
-	if(allUpgrades >= 5){
-		document.getElementsByClassName('buyAllUpgrade')[1].style.webkitFilter = "brightness(60%)";
-		document.getElementById('allUpgradeCost').innerHTML = "sold out";
-	}
-}
-
-function CheckAmounts(){
-	GreyOutButtons();
-	if(nuts >= 15 || nutKids >= 1) {
-		var classes = document.getElementsByClassName('buyNutKid');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-
-		if(page != "mobile.html"){
-			document.getElementById('things').style.display = "";
-		}
-
-		if(page != "mobile.html"){
-			var leftpanel = document.getElementsByClassName("item1")[0];
-			leftpanel.style.padding = "1vw 1.5vw";
-		}		  
-	}
-
-	if(nuts >= 40 || nutBoys >= 1) {
-		var classes = document.getElementsByClassName('buyNutBoy');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if (nuts >= 80 || nutBoyBonuses >= 1) {
-		var classes = document.getElementsByClassName('buyNutBoyBonus');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-		if(page != "mobile.html"){
-			document.getElementById('upgrades').style.display = "";
-			document.getElementById('damage').style.display = "";
-			document.getElementById('clickBonusText').style.display = "";
-			document.getElementById('line2').style.display = "";
-			var leftpanel = document.getElementsByClassName("item2")[0];
-			leftpanel.style.padding = "1vw 1.5vw";
-		}
-
-		if(page == "mobile.html" && nutBoyUpgradeShown == false){
-			NewUpgrade();
-			nutBoyUpgradeShown = true;
-			setTimeout(function (){
-				NewUpgrade();
-			}, 2000);
-		}
-    }
-	
-	if (nuts >= 30 || prestigeGain > 0){
-		document.getElementById('gamblingButton').style.display = "";
-	}
-	
-	if (nuts >= 100 || prestigeGain > 0){
-		document.getElementById('prestigeButton').style.display = "";
-		document.getElementById('prestigeGainDiv').style.display = "";
-	}
-	
-	if(nuts >= 200 || clickUpgrades >= 1) {
-		var classes = document.getElementsByClassName('buyClick');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-
-		if(page == "mobile.html" && clickUpgradeShown == false){
-			NewUpgrade();
-			clickUpgradeShown = true;
-			setTimeout(function (){
-				NewUpgrade();
-			}, 2000);
-		}
-    }
-	if(nuts >= 3000 || clickUpgrades2 >= 1) {
-		var classes = document.getElementsByClassName('buyClick2');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-
-		if(page == "mobile.html" && click2UpgradeShown == false){
-			NewUpgrade();
-			click2UpgradeShown = true;
-			setTimeout(function (){
-				NewUpgrade();
-			}, 2000);
-		}
-    }
-	if(nuts >= 300000 || clickUpgrades3 >= 1) {
-		var classes = document.getElementsByClassName('buyClick3');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-
-		if(page == "mobile.html" && click3UpgradeShown == false){
-			NewUpgrade();
-			click3UpgradeShown = true;
-			setTimeout(function (){
-				NewUpgrade();
-			}, 2000);
-		}
-    }
-	if(nuts >= 800 || nutMen >= 1) {
-		var classes = document.getElementsByClassName('buyNutMan');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-	}
-	if(nuts >= 11000 || nutFarms >= 1) {
-		var classes = document.getElementsByClassName('buyNutFarm');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 80000 || allUpgrades >= 1) {
-		var classes = document.getElementsByClassName('buyAllUpgrade');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-
-		if(page == "mobile.html" && allUpgradeShown == false){
-			NewUpgrade();
-			allUpgradeShown = true;
-			setTimeout(function (){
-				NewUpgrade();
-			}, 2000);
-		}
-    }
-	if(nuts >= 150000 || nutFactories >= 1) {
-		var classes = document.getElementsByClassName('buyNutFactory');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 1100000 || nutBanks >= 1) {
-		var classes = document.getElementsByClassName('buyNutBank');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 17000000 || nutEmpires >= 1) {
-		var classes = document.getElementsByClassName('buyNutEmpire');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 300000000 || nutWorldControls >= 1) {
-		var classes = document.getElementsByClassName('buyNutWorldControl');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 1000000000 || nutGalacticReigns >= 1) {
-		var classes = document.getElementsByClassName('buyNutGalacticReign');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 50000000000 || deezNutGuys >= 1) {
-		var classes = document.getElementsByClassName('buyDeezNutGuy');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 700000000000 || nutTimeTravels >= 1) {
-		var classes = document.getElementsByClassName('buyNutTimeTravel');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 30000000000000 || nutUniversalDominations >= 1) {
-		var classes = document.getElementsByClassName('buyNutUniversalDomination');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 140000000000000 || nutGods >= 1) {
-		var classes = document.getElementsByClassName('buyNutGod');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-	if(nuts >= 1800000000000000 || nutAfterlives >= 1) {
-		var classes = document.getElementsByClassName('buyNutAfterlife');
-		for (var i=0;i<classes.length;i++) {
-			classes[i].style.display = '';
-		}
-    }
-}
-
-function UpdateValues(){
-	CheckBackground();
-	levelMultiplier = 1 + level * 0.05;
-	var clickUpgradesTemp = 15 * clickUpgrades;
-	var clickUpgrades2Temp = 50 * clickUpgrades2;
-	if(clickUpgrades3 > 0){
-		clickDamage = clickUpgrades3 * (3 * (1 + clickUpgradesTemp + clickUpgrades2Temp));
-	} else {
-		clickDamage = 1 + clickUpgradesTemp + clickUpgrades2Temp;
-	}
-	document.getElementById('nuts').innerHTML = kFormatter(round(nuts));
-	document.getElementById('nutsGamble').innerHTML = round(nuts);
-	document.getElementById('nutKids').innerHTML = nutKids;
-	document.getElementById('nutBoys').innerHTML = nutBoys;
-	document.getElementById('nutBoyBonuses').innerHTML = nutBoyBonuses;
-	document.getElementById('nutBoyBonusTotal').innerHTML = kFormatter(nutBoyDamage);
-	document.getElementById('clickDamage').innerHTML = clickDamage;
-	document.getElementById('clickUpgrades').innerHTML = clickUpgrades;
-	document.getElementById('clickUpgrades2').innerHTML = clickUpgrades2;
-	document.getElementById('clickUpgrades3').innerHTML = clickUpgrades3;
-	document.getElementById('nutMen').innerHTML = nutMen;
-	document.getElementById('nutFarms').innerHTML = nutFarms;
-	document.getElementById('allUpgrades').innerHTML = allUpgrades;
-	document.getElementById('nutFactories').innerHTML = nutFactories;
-	document.getElementById('nutBanks').innerHTML = nutBanks;
-	document.getElementById('nutEmpires').innerHTML = nutEmpires;
-	document.getElementById('nutWorldControls').innerHTML = nutWorldControls;
-	document.getElementById('nutGalacticReigns').innerHTML = nutGalacticReigns;
-	document.getElementById('deezNutGuys').innerHTML = deezNutGuys;
-	document.getElementById('nutTimeTravels').innerHTML = nutTimeTravels;
-	document.getElementById('nutUniversalDominations').innerHTML = nutUniversalDominations;
-	document.getElementById('nutGods').innerHTML = nutGods;
-	document.getElementById('nutAfterlives').innerHTML = nutAfterlives;
-	document.getElementById('addedNuts').innerHTML = "+ " + kFormatter(totalDamage);
-	document.getElementById('totalDamage').innerHTML = kFormatter(totalDamage);
-	document.getElementById("damageAdded").innerHTML = "+ " + kFormatter(totalDamage) + "/sec";
-
-	document.getElementById('nutKidDamage').innerHTML = kFormatter(round(nutKidDamage));
-	document.getElementById('nutBoyBonusTotal').innerHTML = kFormatter(round(nutBoyDamage));
-	document.getElementById('nutManDamage').innerHTML = kFormatter(round(nutManDamage));
-	document.getElementById('nutFarmDamage').innerHTML = kFormatter(round(nutFarmDamage));
-	document.getElementById('nutFactoryDamage').innerHTML = kFormatter(round(nutFactoryDamage));
-	document.getElementById('nutBankDamage').innerHTML = kFormatter(round(nutBankDamage));
-	document.getElementById('nutEmpireDamage').innerHTML = kFormatter(round(nutEmpireDamage));
-	document.getElementById('nutWorldControlDamage').innerHTML = kFormatter(round(nutWorldControlDamage));
-	document.getElementById('nutGalacticReignDamage').innerHTML = kFormatter(round(nutGalacticReignDamage));
-	document.getElementById('deezNutGuyDamage').innerHTML = kFormatter(round(deezNutGuyDamage));
-	document.getElementById('nutTimeTravelDamage').innerHTML = kFormatter(round(nutTimeTravelDamage));
-	document.getElementById('nutUniversalDominationDamage').innerHTML = kFormatter(round(nutUniversalDominationDamage));
-	document.getElementById('nutGodDamage').innerHTML = kFormatter(round(nutGodDamage));
-	document.getElementById('nutAfterlifeDamage').innerHTML = kFormatter(round(nutAfterlifeDamage));
-	
-	document.getElementById('clickUpgradeDamage').innerHTML = kFormatter(round(clickUpgradesTemp));
-	document.getElementById('clickUpgrade2Damage').innerHTML = kFormatter(round(clickUpgrades2Temp));
-	document.getElementById('clickUpgrade3Damage').innerHTML = kFormatter(round(clickUpgrades3 * (3 * (1 + clickUpgradesTemp + clickUpgrades2Temp))));
-	
-	document.getElementById('nutKidTotalDmg').innerHTML = kFormatter(round(nutKids * (prestigeGain + levelMultiplier * nutKidDamage)));
-	document.getElementById('nutBoyTotalDmg').innerHTML = kFormatter(round(nutBoys * (prestigeGain + levelMultiplier * nutBoyDamage)));
-	document.getElementById('nutManTotalDmg').innerHTML = kFormatter(round(nutMen * (prestigeGain + levelMultiplier * nutManDamage)));
-	document.getElementById('nutFarmTotalDmg').innerHTML = kFormatter(round(nutFarms * (prestigeGain + levelMultiplier * nutFarmDamage)));
-	document.getElementById('nutFactoryTotalDmg').innerHTML = kFormatter(round(nutFactories * (prestigeGain + levelMultiplier * nutFactoryDamage)));
-	document.getElementById('nutBankTotalDmg').innerHTML = kFormatter(round(nutBanks * (prestigeGain + levelMultiplier * nutBankDamage)));
-	document.getElementById('nutEmpireTotalDmg').innerHTML = kFormatter(round(nutEmpires * (prestigeGain + levelMultiplier * nutEmpireDamage)));
-	document.getElementById('nutWorldControlTotalDmg').innerHTML = kFormatter(round(nutWorldControls * (prestigeGain + levelMultiplier * nutWorldControlDamage)));
-	document.getElementById('nutGalacticReignTotalDmg').innerHTML = kFormatter(round(nutGalacticReigns * (prestigeGain + levelMultiplier * nutGalacticReignDamage)));
-	document.getElementById('deezNutGuyTotalDmg').innerHTML = kFormatter(round(deezNutGuys * (prestigeGain + levelMultiplier * deezNutGuyDamage)));
-	document.getElementById('nutTimeTravelTotalDmg').innerHTML = kFormatter(round(nutTimeTravels * (prestigeGain + levelMultiplier * nutTimeTravelDamage)));
-	document.getElementById('nutUniversalDominationTotalDmg').innerHTML = kFormatter(round(nutUniversalDominations * (prestigeGain + levelMultiplier * nutUniversalDominationDamage)));
-	document.getElementById('nutGodTotalDmg').innerHTML = kFormatter(round(nutGods * (prestigeGain + levelMultiplier * nutGodDamage)));
-	document.getElementById('nutAfterlifeTotalDmg').innerHTML = kFormatter(round(nutAfterlives * (prestigeGain + levelMultiplier * nutAfterlifeDamage)));
-}
-
-function UpdateCosts(){
-	nutKidCostNext = Math.floor(15 * Math.pow(1.1,nutKids));
-	nutBoyCostNext = Math.floor(50 * Math.pow(1.1,nutBoys));
-	nutBoyBonusCostNext = Math.floor(100 * Math.pow(5,nutBoyBonuses));
-	clickUpgradeCostNext = Math.floor(300 * Math.pow(2,clickUpgrades));
-	clickUpgrade2CostNext = Math.floor(5000 * Math.pow(2,clickUpgrades2));
-	clickUpgrade3CostNext = Math.floor(500000 * Math.pow(2,clickUpgrades3));
-	nutManCostNext = Math.floor(1000 * Math.pow(1.1,nutMen));
-	nutFarmCostNext = Math.floor(13000 * Math.pow(1.1,nutFarms));
-	allUpgradeCostNext = Math.floor(100000 * Math.pow(5,allUpgrades));
-	nutFactoryCostNext = Math.floor(150000 * Math.pow(1.1,nutFactories));
-	nutBankCostNext = Math.floor(1400000 * Math.pow(1.1,nutBanks));
-	nutEmpireCostNext = Math.floor(20000000 * Math.pow(1.1,nutEmpires));
-	nutWorldControlCostNext = Math.floor(330000000 * Math.pow(1.1,nutWorldControls));
-	nutGalacticReignCostNext = Math.floor(1500000000 * Math.pow(1.1,nutGalacticReigns));
-	deezNutGuyCostNext = Math.floor(75000000000 * Math.pow(1.1,deezNutGuys));
-	nutTimeTravelCostNext = Math.floor(1000000000000 * Math.pow(1.1,nutTimeTravels));
-	nutUniversalDominationCostNext = Math.floor(40000000000000 * Math.pow(1.1,nutUniversalDominations));
-	nutGodCostNext = Math.floor(170000000000000 * Math.pow(1.1,nutGods));
-	nutAfterlifeCostNext = Math.floor(2000000000000000 * Math.pow(1.1,nutAfterlives));
-	document.getElementById('nutKidCost').innerHTML = kFormatter(nutKidCostNext);
-	document.getElementById('nutBoyCost').innerHTML = kFormatter(nutBoyCostNext);
-	document.getElementById('nutBoyBonusCost').innerHTML = kFormatter(nutBoyBonusCostNext);
-	document.getElementById('clickCost').innerHTML = kFormatter(clickUpgradeCostNext);
-	document.getElementById('clickCost2').innerHTML = kFormatter(clickUpgrade2CostNext);
-	document.getElementById('clickCost3').innerHTML = kFormatter(clickUpgrade3CostNext);
-	document.getElementById('nutManCost').innerHTML = kFormatter(nutManCostNext);
-	document.getElementById('nutFarmCost').innerHTML = kFormatter(nutFarmCostNext);
-	document.getElementById('allUpgradeCost').innerHTML = kFormatter(allUpgradeCostNext);
-	document.getElementById('nutFactoryCost').innerHTML = kFormatter(nutFactoryCostNext);
-	document.getElementById('nutBankCost').innerHTML = kFormatter(nutBankCostNext);
-	document.getElementById('nutEmpireCost').innerHTML = kFormatter(nutEmpireCostNext);
-	document.getElementById('nutWorldControlCost').innerHTML = kFormatter(nutWorldControlCostNext);
-	document.getElementById('nutGalacticReignCost').innerHTML = kFormatter(nutGalacticReignCostNext);
-	document.getElementById('deezNutGuyCost').innerHTML = kFormatter(deezNutGuyCostNext);
-	document.getElementById('nutTimeTravelCost').innerHTML = kFormatter(nutTimeTravelCostNext);
-	document.getElementById('nutUniversalDominationCost').innerHTML = kFormatter(nutUniversalDominationCostNext);
-	document.getElementById('nutGodCost').innerHTML = kFormatter(nutGodCostNext);
-	document.getElementById('nutAfterlifeCost').innerHTML = kFormatter(nutAfterlifeCostNext);
-}
-
-function UpdateLevel(){
-	var bar = document.getElementById("bar");
-	var totalWidth = 30;
-	levelAmount = 20 + level * 2;
-
-	//divide the width by amount to get a percent to add to the width
-	var barMultiplier = totalWidth/levelAmount;
-
-	//multiply percent by xp to get fill amount
-	barAmount = barMultiplier * xp;
-
-	bar.style.width = barAmount + "%";
-
-	//if the width equals the total width level up and reset
-	if(barAmount >= totalWidth){
-		bar.style.width = "0px";
-		barAmount = 0;
-		level++;
-		xp = 0;
-		UpdateValues();
-		UpdateDamage();
-	}
-	document.getElementById('xp').innerHTML = xp;
-	document.getElementById('xptonextlevelnumber').innerHTML = levelAmount - xp;
-	document.getElementById('levelnumber').innerHTML = level;
-	document.getElementById('multipliernumber').innerHTML = round(levelMultiplier) + "x";
-}
-
-function UpdateDamage(){
-	totalDamage = round((prestigeGain + levelMultiplier) * (nutKidDamage * nutKids + nutBoyDamage * nutBoys + nutManDamage * nutMen + nutFarmDamage * nutFarms + nutFactoryDamage * nutFactories + nutBankDamage * nutBanks + nutEmpireDamage * nutEmpires + nutWorldControlDamage * nutWorldControls + nutGalacticReignDamage * nutGalacticReigns + deezNutGuyDamage * deezNutGuys + nutTimeTravelDamage * nutTimeTravels + nutUniversalDominationDamage * nutUniversalDominations + nutGodDamage * nutGods + nutAfterlifeDamage * nutAfterlives));
-}
-
-function CheckMobile(){
-	var ratio = window.innerWidth / window.innerHeight;
-	if(ratio < 0.745 && page == "index.html"){
-		window.location.href = "mobile.html";
-	} else if (ratio >= 0.745 && page == "mobile.html"){
-		window.location.href = "index.html";
-	} else if (ratio < 0.745 && page == ""){
-		window.location.href = "mobile.html";
-	}
-}
-
-function Gamble(level){
-	switch(level){
-		case 1:
-			var randomNumber = Math.floor(Math.random() * 4) + 1;
-			var multiplyAmount = 3;
-			var percent = "25%";
-		break;
-
-		case 2:
-			var randomNumber = Math.floor(Math.random() * 8) + 1;
-			var multiplyAmount = 6;
-		break;
-
-		case 3:
-			var randomNumber = Math.floor(Math.random() * 17) + 1;
-			var multiplyAmount = 12;
-		break;
-
-		case 4:
-			var randomNumber = Math.floor(Math.random() * 33) + 1;
-			var multiplyAmount = 24;
-		break;
-
-		case 5:
-			var randomNumber = Math.floor(Math.random() * 100) + 1;
-			var multiplyAmount = 50;
-		break;
-	}
-	var x = prompt("enter an amount of nuts, total nuts: " + nuts,nuts);
-	if(x >= 1){
-		if(x <= nuts){
-			if(confirm("you selected " + x + " nuts, are you sure you want to gamble them for a 25% chance to get " + x * multiplyAmount + " back ?")){
-				nuts = nuts - x;
-				UpdateValues();
-				if(randomNumber == 2){
-					alert("you win " + x * multiplyAmount + " nuts!");
-					x = x * multiplyAmount;
-					nuts = nuts + x;
-					UpdateValues();
-				} else {
-					alert("bad luck, the random number was " + randomNumber + " and you were aiming for 2");
-				}
-			}
-		} else {
-			alert("enter an amount under your current nuts");
-		}
-	}
-}
-
-function ScissorsPaperRock(pick){
-	var x = prompt("enter an amount of nuts, total nuts: " + nuts,nuts);
-	if(x >= 1){
-		if(x <= nuts){
-			if(confirm("you selected " + x + " nuts, are you sure you want to gamble them for a chance to get " + x * 2.5 + " back ?")){
-				nuts = nuts - x;
-				UpdateValues();
-
-				var randomNumber = Math.floor(Math.random() * 3) + 1;
-				if(randomNumber == 1){
-					var botPick = "paper";
-				} else if (randomNumber == 2){
-					var botPick = "rock";
-				} else if (randomNumber == 3){
-					var botPick = "scissors";
-				}
-
-				if(botPick == "paper" && pick == "scissors"){
-					x = x * 2.5;
-					alert("you win, the enemy player chose paper and you chose scissors!\n" + x + " nuts gained.");
-					nuts = nuts + x;
-					UpdateValues();
-				} else if (botPick == "rock" && pick == "scissors"){
-					alert("you lose, the enemy player chose rock and you chose scissors\n" + x + " nuts lost.");
-					UpdateValues();
-				} else if (botPick == "scissors" && pick == "scissors"){
-					alert("tie, the enemy player chose scissors and you chose scissors");
-					x = x * 1;
-					nuts = nuts + x;
-					UpdateValues();
-				}
-
-				if(botPick == "rock" && pick == "paper"){
-					x = x * 2.5;
-					alert("you win, the enemy player chose rock and you chose paper!\n" + x + " nuts gained.");
-					nuts = nuts + x;
-					UpdateValues();
-				} else if (botPick == "scissors" && pick == "paper"){
-					alert("you lose, the enemy player chose scissors and you chose paper\n" + x + " nuts lost.");
-					x = x * multiplyAmount;
-					UpdateValues();
-				} else if (botPick == "paper" && pick == "paper"){
-					alert("tie, the enemy player chose paper and you chose paper");
-					x = x * 1;
-					nuts = nuts + x;
-					UpdateValues();
-				}
-
-				if(botPick == "scissors" && pick == "rock"){
-					x = x * 2.5;
-					alert("you win, the enemy player chose scissors and you chose rock!\n" + x + " nuts gained.");
-					nuts = nuts + x;
-					UpdateValues();
-				} else if (botPick == "paper" && pick == "rock"){
-					alert("you lose, the enemy player chose paper and you chose rock\n" + x + " nuts lost.");
-					UpdateValues();
-				} else if (botPick == "rock" && pick == "rock"){
-					alert("tie, the enemy player chose rock and you chose rock");
-					x = x * 1;
-					nuts = nuts + x;
-					UpdateValues();
-				}
-			}
-		} else {
-			alert("enter an amount under your current nuts");
-		}
-	}
-}
-
-document.body.onkeydown = function(e){
-    if(e.keyCode == 32){
-        event.preventDefault();
-		clickAnimation();
-		if(!pressed){
-			clickOnButton();
-			pressed = true;
-		}
-    }
-}
-
-document.body.onkeyup = function(e){
-    if(e.keyCode == 32){
-		releaseAnimation();
-		pressed = false;
-		heldFor = 0;
-    }
-}
-
-window.onbeforeunload = function(){
-	if(!deleted){
-		Save();
-	}
-}
-
-window.addEventListener('resize', function(){
-	CheckMobile();
+// ==========================================
+// BUILDINGS CONFIGURATION (5 Full Pages)
+// ==========================================
+const BUILDINGS = [
+    // Page 1
+    { id: 'nutKid', name: 'Nut Kid', baseCost: 15, costMult: 1.1, baseDamage: 0.1 },
+    { id: 'nutBoy', name: 'Nut Boy', baseCost: 50, costMult: 1.1, baseDamage: 1 },
+    { id: 'nutMan', name: 'Nut Man', baseCost: 1000, costMult: 1.1, baseDamage: 8 },
+    { id: 'nutFarm', name: 'Nut Farm', baseCost: 13000, costMult: 1.1, baseDamage: 47 },
+    { id: 'nutFactory', name: 'Nut Factory', baseCost: 150000, costMult: 1.1, baseDamage: 260 },
+    { id: 'nutBank', name: 'Nut Bank', baseCost: 1400000, costMult: 1.1, baseDamage: 1400 },
+    { id: 'nutEmpire', name: 'Nut Empire', baseCost: 20000000, costMult: 1.1, baseDamage: 7800 },
+    { id: 'nutWorldControl', name: 'World Nut Control', baseCost: 330000000, costMult: 1.1, baseDamage: 44000 },
+    { id: 'nutGalacticReign', name: 'Galactic Nut Reign', baseCost: 1500000000, costMult: 1.1, baseDamage: 260000 },
+    { id: 'deezNutGuy', name: 'Deez Nut Guy', baseCost: 75000000000, costMult: 1.1, baseDamage: 1600000 },
+    { id: 'nutTimeTravel', name: 'Time Travelling Nuts', baseCost: 1000000000000, costMult: 1.1, baseDamage: 10000000 },
+    { id: 'nutUniversalDomination', name: 'Universal Nut Domination', baseCost: 40000000000000, costMult: 1.1, baseDamage: 65000000 },
+    { id: 'nutGod', name: 'Nut God', baseCost: 170000000000000, costMult: 1.1, baseDamage: 430000000 },
+    { id: 'nutAfterlife', name: 'Nut Afterlife', baseCost: 2000000000000000, costMult: 1.1, baseDamage: 2900000000 },
+    // Page 2
+    { id: 'nutMultiverse', name: 'Nut Multiverse', baseCost: 1e15, costMult: 1.15, baseDamage: 1e13 },
+    { id: 'nutDimension', name: 'Nut Dimension', baseCost: 5e15, costMult: 1.15, baseDamage: 5e13 },
+    { id: 'nutReality', name: 'Nut Reality', baseCost: 2e16, costMult: 1.15, baseDamage: 2e14 },
+    { id: 'nutTimeline', name: 'Nut Timeline', baseCost: 1e17, costMult: 1.15, baseDamage: 1e15 },
+    { id: 'nutSingularity', name: 'Nut Singularity', baseCost: 5e17, costMult: 1.15, baseDamage: 5e15 },
+    { id: 'nutAscension', name: 'Nut Ascension', baseCost: 2e18, costMult: 1.15, baseDamage: 2e16 },
+    { id: 'nutOmnipresence', name: 'Nut Omnipresence', baseCost: 1e19, costMult: 1.15, baseDamage: 1e17 },
+    { id: 'nutCreator', name: 'Nut Creator', baseCost: 5e19, costMult: 1.15, baseDamage: 5e17 },
+    { id: 'nutSimulation', name: 'Nut Simulation', baseCost: 2e20, costMult: 1.15, baseDamage: 2e18 },
+    { id: 'nutDeveloper', name: 'Nut Developer', baseCost: 1e21, costMult: 1.15, baseDamage: 1e19 },
+    { id: 'nutSourceCode', name: 'Nut Source Code', baseCost: 5e21, costMult: 1.15, baseDamage: 5e19 },
+    { id: 'nutServer', name: 'Nut Server', baseCost: 2e22, costMult: 1.15, baseDamage: 2e20 },
+    { id: 'nutInternet', name: 'Nut Internet', baseCost: 1e23, costMult: 1.15, baseDamage: 1e21 },
+    { id: 'nutCivilization', name: 'Nut Civilization', baseCost: 5e23, costMult: 1.15, baseDamage: 5e21 },
+    // Page 3
+    { id: 'nutGalaxyCluster', name: 'Nut Galaxy Cluster', baseCost: 2e24, costMult: 1.15, baseDamage: 2e22 },
+    { id: 'nutMegaverse', name: 'Nut Megaverse', baseCost: 1e25, costMult: 1.15, baseDamage: 1e23 },
+    { id: 'nutHyperverse', name: 'Nut Hyperverse', baseCost: 5e25, costMult: 1.15, baseDamage: 5e23 },
+    { id: 'nutInfinity', name: 'Nut Infinity', baseCost: 2e26, costMult: 1.15, baseDamage: 2e24 },
+    { id: 'nutEternality', name: 'Nut Eternality', baseCost: 1e27, costMult: 1.15, baseDamage: 1e25 },
+    { id: 'nutBeyond', name: 'Nut Beyond', baseCost: 5e27, costMult: 1.15, baseDamage: 5e25 },
+    { id: 'cosmicNutEntity', name: 'Cosmic Nut Entity', baseCost: 2e28, costMult: 1.15, baseDamage: 2e26 },
+    { id: 'nutOverlord', name: 'Nut Overlord', baseCost: 1e29, costMult: 1.15, baseDamage: 1e27 },
+    { id: 'nutArchitect', name: 'Nut Architect', baseCost: 5e29, costMult: 1.15, baseDamage: 5e27 },
+    { id: 'nutFabricator', name: 'Nut Fabricator', baseCost: 2e30, costMult: 1.15, baseDamage: 2e28 },
+    { id: 'nutNexus', name: 'Nut Nexus', baseCost: 1e31, costMult: 1.15, baseDamage: 1e29 },
+    { id: 'nutPrime', name: 'Nut Prime', baseCost: 5e31, costMult: 1.15, baseDamage: 5e29 },
+    { id: 'nutOmega', name: 'Nut Omega', baseCost: 2e32, costMult: 1.15, baseDamage: 2e30 },
+    { id: 'nutTranscendence', name: 'Nut Transcendence', baseCost: 1e33, costMult: 1.15, baseDamage: 1e31 },
+    // Page 4
+    { id: 'nutSupernova', name: 'Nut Supernova', baseCost: 5e33, costMult: 1.15, baseDamage: 5e31 },
+    { id: 'nutVoid', name: 'Nut Void', baseCost: 2e34, costMult: 1.15, baseDamage: 2e32 },
+    { id: 'nutAncientOne', name: 'Nut Ancient One', baseCost: 1e35, costMult: 1.15, baseDamage: 1e33 },
+    { id: 'nutMatrix', name: 'Nut Matrix', baseCost: 5e35, costMult: 1.15, baseDamage: 5e33 },
+    { id: 'nutCreatorPrime', name: 'Nut Creator Prime', baseCost: 2e36, costMult: 1.15, baseDamage: 2e34 },
+    { id: 'nutSupremeBeing', name: 'Nut Supreme Being', baseCost: 1e37, costMult: 1.15, baseDamage: 1e35 },
+    { id: 'nutQuantumCore', name: 'Nut Quantum Core', baseCost: 5e37, costMult: 1.15, baseDamage: 5e35 },
+    { id: 'nutUniversalEngine', name: 'Nut Universal Engine', baseCost: 2e38, costMult: 1.15, baseDamage: 2e36 },
+    { id: 'nutDimensionalRift', name: 'Nut Dimensional Rift', baseCost: 1e39, costMult: 1.15, baseDamage: 1e37 },
+    { id: 'nutChaosLord', name: 'Nut Chaos Lord', baseCost: 5e39, costMult: 1.15, baseDamage: 5e37 },
+    { id: 'nutTimeEmperor', name: 'Nut Time Emperor', baseCost: 2e40, costMult: 1.15, baseDamage: 2e38 },
+    { id: 'nutInfiniteSource', name: 'Nut Infinite Source', baseCost: 1e41, costMult: 1.15, baseDamage: 1e39 },
+    { id: 'nutEternalRealm', name: 'Nut Eternal Realm', baseCost: 5e41, costMult: 1.15, baseDamage: 5e39 },
+    { id: 'nutMastermind', name: 'Nut Mastermind', baseCost: 2e42, costMult: 1.15, baseDamage: 2e40 },
+    // Page 5
+    { id: 'nutFinalForm', name: 'Nut Final Form', baseCost: 1e43, costMult: 1.15, baseDamage: 1e41 },
+    { id: 'nutGodfather', name: 'Nut Godfather', baseCost: 5e43, costMult: 1.15, baseDamage: 5e41 },
+    { id: 'nutUltraHyperMegaNut', name: 'Ultra Hyper Mega Nut', baseCost: 2e44, costMult: 1.15, baseDamage: 2e42 },
+    { id: 'nutEndgame', name: 'Nut Endgame', baseCost: 1e45, costMult: 1.15, baseDamage: 1e43 },
+    { id: 'nutBeyondEndgame', name: 'Nut Beyond Endgame', baseCost: 5e45, costMult: 1.15, baseDamage: 5e43 },
+    { id: 'nutAscendedOne', name: 'Nut Ascended One', baseCost: 2e46, costMult: 1.15, baseDamage: 2e44 },
+    { id: 'nutEldritchNut', name: 'Nut Eldritch Nut', baseCost: 1e47, costMult: 1.15, baseDamage: 1e45 },
+    { id: 'nutCelestialNut', name: 'Nut Celestial Nut', baseCost: 5e47, costMult: 1.15, baseDamage: 5e45 },
+    { id: 'nutUnstoppableNut', name: 'Nut Unstoppable Nut', baseCost: 2e48, costMult: 1.15, baseDamage: 2e46 },
+    { id: 'nutOmegaPrime', name: 'Nut Omega Prime', baseCost: 1e49, costMult: 1.15, baseDamage: 1e47 },
+    { id: 'nutEternalKing', name: 'Nut Eternal King', baseCost: 5e49, costMult: 1.15, baseDamage: 5e47 },
+    { id: 'nutCreatorSupreme', name: 'Nut Creator Supreme', baseCost: 2e50, costMult: 1.15, baseDamage: 2e48 },
+    { id: 'nutLegend', name: 'Nut Legend', baseCost: 1e51, costMult: 1.15, baseDamage: 1e49 },
+    { id: 'thomasesNut', name: "Thomas's Nut", baseCost: 1e60, costMult: 1.5, baseDamage: 1e58 }
+];
+
+BUILDINGS.forEach(b => {
+    window[b.id + 's'] = 0;
+    window[b.id + 'CostNext'] = b.baseCost;
+    window[b.id + 'Damage'] = b.baseDamage;
 });
 
-CheckMobile();
+music.play();
+music.loop = true;
+CheckBackground();
 
-if(page != "mobile.html"){
-	document.getElementById('customImage').onchange = function() {
-		var imageFile = this.files[0];
-		var url = window.URL.createObjectURL(imageFile);
-		document.getElementById("middleNut").src = url;
-	}
+// ==========================================
+// CORE FUNCTIONS
+// ==========================================
+function checkTime(i) { return (i < 10) ? "0" + i : i; }
+
+function kFormatter(num) {
+    if (num > 999 && num < 999999) return round(num / 1000) + "k";
+    if (num < 1000) return round(num);
+    if (num >= 1000000 && num < 1000000000) return round(num / 1000000) + "m";
+    if (num >= 1000000000 && num < 1000000000000) return round(num / 1000000000) + "b";
+    if (num >= 1000000000000 && num < 1000000000000000) return round(num / 1000000000000) + "t";
+    if (num >= 1000000000000000 && num < 1000000000000000000) return round(num / 1000000000000000) + " quadrillion";
+    if (num >= 1000000000000000000 && num < 1000000000000000000000) return round(num / 1000000000000000000) + " quintillion";
+    if (num >= 1000000000000000000000) return round(num / 1000000000000000000000) + " sextillion";
+    return num.toExponential(2);
 }
 
-//disable pointer cursor on hidden menu buttons
-	document.getElementById('menuButton').style.cursor = "default";
-	document.getElementById('menuButton2').style.cursor = "default";
-	document.getElementById('menuButton3').style.cursor = "default";
+function round(input) { return Math.round(input * 100) / 100; }
+function stopAudio(audio) { audio.pause(); audio.currentTime = 0; }
+
+function toggleAudio() {
+    audioMuted = !audioMuted;
+    clickAudio.muted = buyAudio.muted = cantBuyAudio.muted = menuAudio.muted = audioMuted;
+}
+function toggleMusic() {
+    musicMuted = !musicMuted;
+    music.muted = musicMuted;
+}
+
+// ==========================================
+// BUY LOGIC (Supports Buy 1 & Buy Max)
+// ==========================================
+function attemptBuy(building) {
+    if (building === 'buyNutBoyBonus') {
+        let cost = Math.floor(100 * Math.pow(5, nutBoyBonuses));
+        if (nutBoyBonuses < 5 && nuts >= cost) {
+            nutBoyBonuses++; nuts -= cost; xp += 0.5; UpdateLevel(); totalUpgradesPurchased++;
+            nutBoyDamage = nutBoyDamage * 2 + prestigeGain; return true;
+        }
+    } else if (building === 'x2Click') {
+        let cost = Math.floor(300 * Math.pow(2, clickUpgrades));
+        if (nuts >= cost) { clickUpgrades++; nuts -= cost; xp += 0.5; UpdateLevel(); totalUpgradesPurchased++; return true; }
+    } else if (building === 'clickUpgrade2') {
+        let cost = Math.floor(5000 * Math.pow(2, clickUpgrades2));
+        if (nuts >= cost) { clickUpgrades2++; nuts -= cost; xp += 0.5; UpdateLevel(); totalUpgradesPurchased++; return true; }
+    } else if (building === 'clickUpgrade3') {
+        let cost = Math.floor(500000 * Math.pow(2, clickUpgrades3));
+        if (nuts >= cost) { clickUpgrades3++; nuts -= cost; xp += 0.5; UpdateLevel(); totalUpgradesPurchased++; return true; }
+    } else if (building === 'allUpgrade') {
+        let cost = Math.floor(100000 * Math.pow(5, allUpgrades));
+        if (allUpgrades < 5 && nuts >= cost) {
+            allUpgrades++; nuts -= cost; xp += 0.5; UpdateLevel(); totalUpgradesPurchased++;
+            BUILDINGS.forEach(b => { if(b.id !== 'thomasesNut') window[b.id + 'Damage'] = (window[b.id + 'Damage'] || b.baseDamage) * 2 + prestigeGain; });
+            return true;
+        }
+    } else {
+        let b = BUILDINGS.find(x => x.id === building);
+        if (b) {
+            let count = window[b.id + 's'] || 0;
+            let cost = Math.floor(b.baseCost * Math.pow(b.costMult, count));
+            if (nuts >= cost) {
+                window[b.id + 's'] = count + 1;
+                nuts -= cost; xp += 0.5; UpdateLevel(); totalBuildingsOwned++;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function buy(building) {
+    let boughtAny = false;
+    if (buyMode === 'buyMax') {
+        while (attemptBuy(building)) { boughtAny = true; }
+        if (!boughtAny) { stopAudio(cantBuyAudio); cantBuyAudio.play(); }
+    } else {
+        if (attemptBuy(building)) { boughtAny = true; }
+        else { stopAudio(cantBuyAudio); cantBuyAudio.play(); }
+    }
+    if (boughtAny) { stopAudio(buyAudio); buyAudio.play(); }
+    UpdateValues(); UpdateCosts(); UpdateDamage(); GreyOutButtons(); Save();
+    
+    if (page != "mobile.html") {
+        let upg = document.getElementById('upgrades'); if(upg) upg.style.display = "";
+        let dmg = document.getElementById('damage'); if(dmg) dmg.style.display = "";
+        let cbt = document.getElementById('clickBonusText'); if(cbt) cbt.style.display = "";
+        let l2 = document.getElementById('line2'); if(l2) l2.style.display = "";
+        let leftpanel = document.getElementsByClassName("item2")[0];
+        if (leftpanel) leftpanel.style.padding = "1vw 1.5vw";
+    }
+}
+
+// ==========================================
+// UPDATE & UI FUNCTIONS
+// ==========================================
+function UpdateDamage() {
+    let thomasMult = (window['thomasesNuts'] > 0) ? 100 : 1;
+    let baseTotal = 0;
+    BUILDINGS.forEach(b => { baseTotal += (window[b.id + 'Damage'] || b.baseDamage) * (window[b.id + 's'] || 0); });
+    totalDamage = round((prestigeGain + levelMultiplier) * baseTotal * thomasMult * goldenNutMultiplier);
+    if (totalDamage > highestNutsPerSec) highestNutsPerSec = totalDamage;
+}
+
+function UpdateCosts() {
+    BUILDINGS.forEach(b => {
+        let count = window[b.id + 's'] || 0;
+        window[b.id + 'CostNext'] = Math.floor(b.baseCost * Math.pow(b.costMult, count));
+        let el = document.getElementById(b.id + 'Cost');
+        if (el) el.innerHTML = kFormatter(window[b.id + 'CostNext']);
+    });
+    let elNBB = document.getElementById('nutBoyBonusCost'); if(elNBB) elNBB.innerHTML = kFormatter(Math.floor(100 * Math.pow(5, nutBoyBonuses)));
+    let elCU = document.getElementById('clickCost'); if(elCU) elCU.innerHTML = kFormatter(Math.floor(300 * Math.pow(2, clickUpgrades)));
+    let elCU2 = document.getElementById('clickCost2'); if(elCU2) elCU2.innerHTML = kFormatter(Math.floor(5000 * Math.pow(2, clickUpgrades2)));
+    let elCU3 = document.getElementById('clickCost3'); if(elCU3) elCU3.innerHTML = kFormatter(Math.floor(500000 * Math.pow(2, clickUpgrades3)));
+    let elAU = document.getElementById('allUpgradeCost'); if(elAU) elAU.innerHTML = kFormatter(Math.floor(100000 * Math.pow(5, allUpgrades)));
+}
+
+function UpdateValues() {
+    CheckBackground();
+    levelMultiplier = 1 + level * 0.05;
+    let thomasMult = (window['thomasesNuts'] > 0) ? 100 : 1;
+    let clickUpgradesTemp = 15 * clickUpgrades;
+    let clickUpgrades2Temp = 50 * clickUpgrades2;
+    
+    clickDamage = (clickUpgrades3 > 0) ? (clickUpgrades3 * (3 * (1 + clickUpgradesTemp + clickUpgrades2Temp))) : (1 + clickUpgradesTemp + clickUpgrades2Temp);
+    clickDamage = round(clickDamage * thomasMult * goldenNutMultiplier);
+    if (clickDamage > highestClickDamage) highestClickDamage = clickDamage;
+
+    document.getElementById('nuts').innerHTML = kFormatter(round(nuts));
+    let ng = document.getElementById('nutsGamble'); if(ng) ng.innerHTML = round(nuts);
+    document.getElementById('clickDamage').innerHTML = kFormatter(round(clickDamage));
+    document.getElementById('totalDamage').innerHTML = kFormatter(round(totalDamage));
+    document.getElementById('damageAdded').innerHTML = "+ " + kFormatter(round(totalDamage)) + "/sec";
+    document.getElementById('addedNuts').innerHTML = "+ " + kFormatter(round(totalDamage));
+    
+    BUILDINGS.forEach(b => {
+        let count = window[b.id + 's'] || 0;
+        let elCount = document.getElementById(b.id + 's'); if (elCount) elCount.innerHTML = count;
+        let elDmg = document.getElementById(b.id + 'Damage'); if (elDmg) elDmg.innerHTML = kFormatter(round(window[b.id + 'Damage'] || b.baseDamage));
+        let elTotalDmg = document.getElementById(b.id + 'TotalDmg');
+        if (elTotalDmg) {
+            let dmg = (window[b.id + 'Damage'] || b.baseDamage);
+            elTotalDmg.innerHTML = kFormatter(round(count * (prestigeGain + levelMultiplier) * dmg * thomasMult * goldenNutMultiplier));
+        }
+    });
+
+    document.getElementById('nutBoyBonuses').innerHTML = nutBoyBonuses;
+    document.getElementById('clickUpgrades').innerHTML = clickUpgrades;
+    document.getElementById('clickUpgrades2').innerHTML = clickUpgrades2;
+    document.getElementById('clickUpgrades3').innerHTML = clickUpgrades3;
+    document.getElementById('allUpgrades').innerHTML = allUpgrades;
+}
+
+function UpdateLevel() {
+    let bar = document.getElementById("bar");
+    let totalWidth = 30;
+    levelAmount = 20 + level * 2;
+    let barMultiplier = totalWidth / levelAmount;
+    barAmount = barMultiplier * xp;
+    if (bar) bar.style.width = barAmount + "%";
+    if (barAmount >= totalWidth) {
+        if (bar) bar.style.width = "0px";
+        barAmount = 0; level++; xp = 0; UpdateValues(); UpdateDamage();
+    }
+    let elXp = document.getElementById('xp'); if(elXp) elXp.innerHTML = xp;
+    let elXpNext = document.getElementById('xptonextlevelnumber'); if(elXpNext) elXpNext.innerHTML = levelAmount - xp;
+    let elLvl = document.getElementById('levelnumber'); if(elLvl) elLvl.innerHTML = level;
+    let elMult = document.getElementById('multipliernumber'); if(elMult) elMult.innerHTML = round(levelMultiplier) + "x";
+}
+
+function GreyOutButtons() {
+    BUILDINGS.forEach(b => {
+        let cost = window[b.id + 'CostNext'];
+        let className = 'buy' + b.id.charAt(0).toUpperCase() + b.id.slice(1);
+        let els = document.getElementsByClassName(className);
+        if (els.length > 1) els[1].style.webkitFilter = (nuts < cost) ? "brightness(70%)" : "";
+    });
+    let elsNBB = document.getElementsByClassName('buyNutBoyBonus');
+    if(elsNBB.length > 1) elsNBB[1].style.webkitFilter = (nutBoyBonuses >= 5) ? "brightness(60%)" : ((nuts < Math.floor(100 * Math.pow(5, nutBoyBonuses))) ? "brightness(70%)" : "");
+    let elsAU = document.getElementsByClassName('buyAllUpgrade');
+    if(elsAU.length > 1) elsAU[1].style.webkitFilter = (allUpgrades >= 5) ? "brightness(60%)" : ((nuts < Math.floor(100000 * Math.pow(5, allUpgrades))) ? "brightness(70%)" : "");
+}
+
+function CheckAmounts() {
+    GreyOutButtons();
+    BUILDINGS.forEach(b => {
+        let count = window[b.id + 's'] || 0;
+        let threshold = b.baseCost * 0.8;
+        if (nuts >= threshold || count >= 1) {
+            let className = 'buy' + b.id.charAt(0).toUpperCase() + b.id.slice(1);
+            let els = document.getElementsByClassName(className);
+            for (let i = 0; i < els.length; i++) {
+                if (!els[i].classList.contains('hidden-by-page')) els[i].style.display = '';
+            }
+        }
+    });
+    if (nuts >= 15 || nutKids >= 1) { if(page != "mobile.html") document.getElementById('things').style.display = ""; }
+    if (nuts >= 80 || nutBoyBonuses >= 1) {
+        if(page != "mobile.html") { document.getElementById('upgrades').style.display = ""; document.getElementById('damage').style.display = ""; }
+        if(page == "mobile.html" && !nutBoyUpgradeShown) { NewUpgrade(); nutBoyUpgradeShown = true; setTimeout(NewUpgrade, 2000); }
+    }
+    if (nuts >= 30 || prestigeGain > 0) { let el = document.getElementById('gamblingButton'); if(el) el.style.display = ""; }
+    if (nuts >= 100 || prestigeGain > 0) { let el = document.getElementById('prestigeButton'); if(el) el.style.display = ""; let el2 = document.getElementById('prestigeGainDiv'); if(el2) el2.style.display = ""; }
+}
+
+function CheckBackground() {
+    if (maxNuts >= 999999999999999999999) {
+        if (!ranInvert) {
+            ranInvert = true;
+            setTimeout(function () {
+                document.body.style.transition = "0.3s"; document.body.style.filter = "invert(1) brightness(3)"; document.body.style.backgroundImage = "url()";
+                setTimeout(function () { document.body.style.transition = "1s"; document.body.style.filter = "invert(0) brightness(1)"; }, 1000);
+            }, 200);
+        }
+        bgNum = 22;
+    } else {
+        bgNum = Math.min(21, Math.floor(Math.log10(Math.max(1, maxNuts))) + 1);
+    }
+    document.body.style.backgroundImage = "url('images/nuts/" + bgNum + ".jpg')";
+}
+
+// ==========================================
+// CLICK & TIME LOOPS
+// ==========================================
+function clickOnButton() {
+    if (!pressed) {
+        stopAudio(clickAudio); clickAudio.play(); GreyOutButtons();
+        nuts = round(nuts + clickDamage); totalNutsEarned += clickDamage; totalClicks++; xp++; UpdateLevel();
+        document.getElementById("nuts").innerHTML = kFormatter(round(nuts));
+        let ng = document.getElementById('nutsGamble'); if(ng) ng.innerHTML = round(nuts);
+        document.title = kFormatter(nuts) + " nuts"; CheckAmounts(); pressed = true;
+        if (maxNuts <= nuts) maxNuts = nuts; CheckBackground();
+    }
+}
+function clickAnimation() {
+    let m = document.getElementById("middleNut"), a = document.getElementById("amountAdded"), c = document.getElementById("middleNutCounter");
+    if(m) { m.style.webkitAnimationName = "growStart"; m.style.webkitAnimationDuration = "0.08s"; m.style.webkitAnimationFillMode = "forwards"; }
+    if(a) { a.style.webkitAnimationName = "grow2Start"; a.style.webkitAnimationDuration = "0.08s"; a.style.webkitAnimationFillMode = "forwards"; }
+    if(c) { c.style.webkitAnimationName = "grow3Start"; c.style.webkitAnimationDuration = "0.08s"; c.style.webkitAnimationFillMode = "forwards"; }
+}
+function releaseAnimation() {
+    let m = document.getElementById("middleNut"), a = document.getElementById("amountAdded"), c = document.getElementById("middleNutCounter");
+    if(m) { m.style.webkitAnimationName = "grow"; m.style.webkitAnimationDuration = "0.3s"; m.style.webkitAnimationFillMode = ""; }
+    if(a) { a.style.webkitAnimationName = "grow2"; a.style.webkitAnimationDuration = "0.3s"; a.style.webkitAnimationFillMode = ""; }
+    if(c) { c.style.webkitAnimationName = "grow3"; c.style.webkitAnimationDuration = "0.3s"; c.style.webkitAnimationFillMode = ""; }
+}
+
+window.setInterval(function () {
+    if (totalDamage >= 0.1) {
+        nuts = round(nuts + totalDamage); totalNutsEarned += totalDamage; xp += 0.5; UpdateLevel();
+        document.title = kFormatter(nuts) + " nuts";
+        let addedNuts = document.getElementById("addedNuts");
+        if (addedNuts && totalDamage >= 1) {
+            setTimeout(function () {
+                addedNuts.style.webkitAnimationName = "fadeOut"; addedNuts.style.webkitAnimationDuration = "0.5s";
+                addedNuts.addEventListener("animationend", function () { addedNuts.style.webkitAnimationName = ""; }, false);
+            }, 0);
+        }
+    }
+    UpdateValues();
+}, 1000);
+
+window.setInterval(function () {
+    s++; playTimeSeconds++; s = checkTime(s);
+    if (s >= 60) { m++; s = 0; s = checkTime(s); m = checkTime(m); }
+    if (m >= 60) { h++; m = 0; m = checkTime(m); h = checkTime(h); }
+    let timeEl = document.getElementById('time'); if(timeEl) timeEl.innerHTML = "played for " + h + ":" + m + ":" + s;
+}, 1000);
+
+// ==========================================
+// GAMBLING & RPS
+// ==========================================
+function Gamble(level) {
+    let multiplyAmount = [0, 3, 6, 12, 24, 50][level] || 3;
+    let x = prompt("enter an amount of nuts, total nuts: " + round(nuts), round(nuts));
+    if (x >= 1 && x <= nuts) {
+        if (confirm("you selected " + x + " nuts, are you sure you want to gamble them for a chance to get " + (x * multiplyAmount) + " back?")) {
+            nuts -= x; UpdateValues();
+            let randomNumber = luckyMode ? 2 : Math.floor(Math.random() * (level * 4)) + 1;
+            if (randomNumber === 2 || luckyMode) {
+                alert("you win " + (x * multiplyAmount) + " nuts!");
+                nuts += x * multiplyAmount; totalNutsEarned += x * multiplyAmount;
+            } else { alert("bad luck, the random number was " + randomNumber); }
+            UpdateValues();
+        }
+    } else if (x > nuts) { alert("enter an amount under your current nuts"); }
+}
+
+function ScissorsPaperRock(pick) {
+    let x = prompt("enter an amount of nuts, total nuts: " + round(nuts), round(nuts));
+    if (x >= 1 && x <= nuts) {
+        if (confirm("you selected " + x + " nuts, are you sure you want to gamble them for a chance to get " + (x * 2.5) + " back?")) {
+            nuts -= x; UpdateValues();
+            let botPickNum = luckyMode ? (pick === 'rock' ? 3 : (pick === 'paper' ? 1 : 2)) : Math.floor(Math.random() * 3) + 1;
+            let botPick = botPickNum === 1 ? "paper" : (botPickNum === 2 ? "rock" : "scissors");
+            let win = (pick === "scissors" && botPick === "paper") || (pick === "paper" && botPick === "rock") || (pick === "rock" && botPick === "scissors");
+            let tie = (pick === botPick);
+            if (win) {
+                rpsWinStreak++; if (rpsWinStreak > rpsHighestStreak) rpsHighestStreak = rpsWinStreak;
+                x = x * 2.5; alert("you win, the enemy player chose " + botPick + " and you chose " + pick + "!\n" + x + " nuts gained.\nWin Streak: " + rpsWinStreak);
+                nuts += x; totalNutsEarned += x;
+                if (rpsWinStreak >= 3 && !autoClickerUnlocked) {
+                    autoClickerUnlocked = true; autoClickerEnabled = true;
+                    alert("🎉 AUTO CLICKER UNLOCKED! 🎉\nIt will now click 3-5 times per second automatically.");
+                }
+            } else if (tie) {
+                alert("tie, the enemy player chose " + botPick + " and you chose " + pick + "\nStreak remains: " + rpsWinStreak);
+                nuts += x;
+            } else {
+                rpsWinStreak = 0; alert("you lose, the enemy player chose " + botPick + " and you chose " + pick + "\n" + x + " nuts lost.\nStreak reset to 0.");
+            }
+            UpdateValues();
+        }
+    } else if (x > nuts) { alert("enter an amount under your current nuts"); }
+}
+
+// ==========================================
+// AUTO CLICKER & GOLDEN NUT
+// ==========================================
+window.setInterval(function () {
+    if (autoClickerUnlocked && autoClickerEnabled) {
+        let clicks = Math.floor(Math.random() * 3) + 3;
+        clicksPerSecond = clicks;
+        let el = document.getElementById('clicksPerSecDisplay'); if (el) el.innerHTML = "Clicks/sec: " + clicks;
+        for (let i = 0; i < clicks; i++) { nuts = round(nuts + clickDamage); totalNutsEarned += clickDamage; totalClicks++; xp++; }
+        UpdateLevel(); UpdateValues();
+    }
+}, 1000);
+
+window.setInterval(function () {
+    if (goldenNutActive) {
+        goldenNutTimeLeft--;
+        let el = document.getElementById('goldenNutTimer'); if (el) el.innerHTML = "Golden Nut: " + goldenNutTimeLeft + "s";
+        if (goldenNutTimeLeft <= 0) {
+            goldenNutActive = false; goldenNutMultiplier = 1;
+            let nutEl = document.getElementById('goldenNutEl'); if (nutEl) nutEl.remove();
+            if (el) el.innerHTML = "Golden Nut: None";
+            UpdateDamage();
+        }
+    }
+}, 1000);
+
+window.setInterval(function () {
+    if (!goldenNutActive && Math.random() < 0.05) {
+        let el = document.createElement('div'); el.id = 'goldenNutEl'; el.innerHTML = '🥜';
+        el.style.cssText = 'position:fixed; top:' + (Math.random() * 70 + 15) + '%; left:' + (Math.random() * 70 + 15) + '%; font-size:50px; cursor:pointer; z-index:9998; filter: drop-shadow(0 0 10px gold); animation: pulse 1s infinite;';
+        el.onclick = function () {
+            this.remove(); goldenNutActive = true; goldenNutTimeLeft = 60; goldenNutMultiplier = 10;
+            let timerEl = document.getElementById('goldenNutTimer'); if (timerEl) timerEl.innerHTML = "Golden Nut: 60s";
+            UpdateDamage(); alert("Golden Nut Activated! 10x Production for 60 seconds!");
+        };
+        document.body.appendChild(el);
+    }
+}, 15000);
+
+// ==========================================
+// SAVE / LOAD SYSTEM
+// ==========================================
+function Save() {
+    let savegame = {
+        nuts, maxNuts, totalNutsEarned, totalClicks, totalBuildingsOwned, totalUpgradesPurchased,
+        highestNutsPerSec, highestClickDamage, playTimeSeconds,
+        clickUpgrades, clickUpgrades2, clickUpgrades3, allUpgrades, nutBoyBonuses,
+        h, m, s, level, xp, bgNum, ranInvert, prestigeGain,
+        audioMuted, musicMuted, musicProgress: music.currentTime,
+        nutBoyUpgradeShown, clickUpgradeShown, click2UpgradeShown, click3UpgradeShown, allUpgradeShown,
+        luckyMode, autoClickerUnlocked, autoClickerEnabled, rpsWinStreak, rpsHighestStreak
+    };
+    BUILDINGS.forEach(b => { savegame[b.id + 's'] = window[b.id + 's'] || 0; });
+    localStorage.setItem("nutSimSave", JSON.stringify(savegame));
+}
+
+function Load() {
+    let saveStr = localStorage.getItem("nutSimSave");
+    if (saveStr) {
+        let savegame = JSON.parse(saveStr);
+        nuts = savegame.nuts || 0; maxNuts = savegame.maxNuts || 0;
+        totalNutsEarned = savegame.totalNutsEarned || 0; totalClicks = savegame.totalClicks || 0;
+        totalBuildingsOwned = savegame.totalBuildingsOwned || 0; totalUpgradesPurchased = savegame.totalUpgradesPurchased || 0;
+        highestNutsPerSec = savegame.highestNutsPerSec || 0; highestClickDamage = savegame.highestClickDamage || 0;
+        playTimeSeconds = savegame.playTimeSeconds || 0;
+        clickUpgrades = savegame.clickUpgrades || 0; clickUpgrades2 = savegame.clickUpgrades2 || 0;
+        clickUpgrades3 = savegame.clickUpgrades3 || 0; allUpgrades = savegame.allUpgrades || 0;
+        nutBoyBonuses = savegame.nutBoyBonuses || 0; level = savegame.level || 0; xp = savegame.xp || 0;
+        h = savegame.h || 0; m = savegame.m || 0; s = savegame.s || 0;
+        audioMuted = savegame.audioMuted || false; musicMuted = savegame.musicMuted || false;
+        music.currentTime = savegame.musicProgress || 0;
+        luckyMode = savegame.luckyMode || false; autoClickerUnlocked = savegame.autoClickerUnlocked || false;
+        autoClickerEnabled = savegame.autoClickerEnabled || false;
+        rpsWinStreak = savegame.rpsWinStreak || 0; rpsHighestStreak = savegame.rpsHighestStreak || 0;
+        BUILDINGS.forEach(b => { if (typeof savegame[b.id + 's'] !== "undefined") window[b.id + 's'] = savegame[b.id + 's']; });
+    }
+    UpdateValues(); UpdateCosts(); UpdateDamage(); CheckAmounts();
+}
+window.setInterval(Save, 5000);
+window.onbeforeunload = function () { if (!deleted) Save(); };
+
+// ==========================================
+// KEYBOARD & UTILS
+// ==========================================
+document.body.onkeydown = function (e) {
+    if (e.keyCode == 32) { e.preventDefault(); clickAnimation(); if (!pressed) { clickOnButton(); pressed = true; } }
+}
+document.body.onkeyup = function (e) {
+    if (e.keyCode == 32) { releaseAnimation(); pressed = false; }
+}
+function CheckMobile() {
+    var ratio = window.innerWidth / window.innerHeight;
+    if (ratio < 0.745 && (page == "index.html" || page == "")) window.location.href = "mobile.html";
+    else if (ratio >= 0.745 && page == "mobile.html") window.location.href = "index.html";
+}
+window.addEventListener('resize', CheckMobile);
+CheckMobile();
+
+// ==========================================
+// UI INJECTION & PAGINATION
+// ==========================================
+window.addEventListener('DOMContentLoaded', () => {
+    // Dev Trigger
+    if (!document.getElementById('devTrigger')) {
+        let trigger = document.createElement('div'); trigger.id = 'devTrigger';
+        trigger.style.cssText = 'position:fixed;top:0;left:0;width:10px;height:10px;z-index:99999;cursor:default;';
+        trigger.onclick = toggleDevMenu; document.body.appendChild(trigger);
+    }
+    // Dev Menu
+    if (!document.getElementById('devMenu')) {
+        let menu = document.createElement('div'); menu.id = 'devMenu';
+        menu.style.cssText = 'display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#222;color:#fff;padding:20px;border:2px solid #0f0;z-index:100000;font-family:monospace;';
+        menu.innerHTML = `<h3>🛠️ Developer Tools</h3>
+            <button onclick="devMultiply(2)">x2 Nuts</button> <button onclick="devMultiply(0.5)">÷2 Nuts</button><br><br>
+            <button onclick="toggleLuckyMode()">Lucky Mode: <span id="luckyStatus">OFF</span></button><br><br>
+            <button onclick="toggleAutoClickerDev()">Auto Clicker: <span id="acStatus">OFF</span></button><br><br>
+            <button onclick="spawnGoldenNut()">Spawn Golden Nut</button><br><br>
+            <button onclick="toggleDevMenu()" style="background:red;color:white;">Close</button>`;
+        document.body.appendChild(menu);
+    }
+    // Stats Button & Modal
+    if (!document.getElementById('statsButton')) {
+        let btn = document.createElement('button'); btn.id = 'statsButton'; btn.innerText = '📊 Stats';
+        btn.style.cssText = 'position:fixed;bottom:10px;left:10px;z-index:9998;padding:10px;cursor:pointer;';
+        btn.onclick = toggleStats; document.body.appendChild(btn);
+    }
+    if (!document.getElementById('statsModal')) {
+        let modal = document.createElement('div'); modal.id = 'statsModal';
+        modal.style.cssText = 'display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#111;color:#fff;padding:20px;border:2px solid gold;z-index:100000;font-family:sans-serif;min-width:250px;';
+        modal.innerHTML = `<h3 style="color:gold;margin-top:0;">📊 Nut Statistics</h3><div id="statsContent" style="line-height:1.6;"></div><br><button onclick="toggleStats()" style="padding:5px 10px;cursor:pointer;">Close</button>`;
+        document.body.appendChild(modal);
+    }
+    // Clicks/sec & Golden Nut Timer
+    if (!document.getElementById('clicksPerSecDisplay')) {
+        let display = document.createElement('div'); display.id = 'clicksPerSecDisplay';
+        display.style.cssText = 'position:fixed;bottom:10px;left:80px;z-index:9998;color:#fff;font-weight:bold;text-shadow:1px 1px 2px black;';
+        display.innerText = 'Clicks/sec: 0'; document.body.appendChild(display);
+    }
+    if (!document.getElementById('goldenNutTimer')) {
+        let timer = document.createElement('div'); timer.id = 'goldenNutTimer';
+        timer.style.cssText = 'position:fixed;top:10px;right:10px;z-index:9998;color:gold;font-weight:bold;font-size:18px;text-shadow:1px 1px 2px black;';
+        timer.innerText = 'Golden Nut: None'; document.body.appendChild(timer);
+    }
+    // Buy Mode Toggle
+    if (!document.getElementById('buyModeToggle')) {
+        let toggle = document.createElement('button'); toggle.id = 'buyModeToggle';
+        toggle.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9998;padding:8px 16px;cursor:pointer;font-weight:bold;';
+        toggle.onclick = function() {
+            buyMode = (buyMode === 'buy1') ? 'buyMax' : 'buy1';
+            this.innerText = (buyMode === 'buy1') ? '☉ Buy 1' : '☑ Buy Max';
+        };
+        toggle.innerText = '☉ Buy 1'; document.body.appendChild(toggle);
+    }
+    
+    // Initialize Pagination
+    changeBuildingPage(0);
+    UpdateValues();
+});
+
+function changeBuildingPage(direction) {
+    currentBuildingPage += direction;
+    if (currentBuildingPage < 1) currentBuildingPage = 1;
+    if (currentBuildingPage > totalBuildingPages) currentBuildingPage = totalBuildingPages;
+    let indicator = document.getElementById('buildingPageIndicator');
+    if (indicator) indicator.innerText = `Page ${currentBuildingPage} / ${totalBuildingPages}`;
+    
+    document.querySelectorAll('.building-btn').forEach(btn => {
+        if (parseInt(btn.getAttribute('data-page')) === currentBuildingPage) {
+            btn.classList.remove('hidden-by-page');
+        } else {
+            btn.classList.add('hidden-by-page');
+            btn.style.display = 'none';
+        }
+    });
+    CheckAmounts();
+}
+
+function toggleDevMenu() {
+    let menu = document.getElementById('devMenu');
+    menu.style.display = (menu.style.display === 'none') ? 'block' : 'none';
+    document.getElementById('luckyStatus').innerText = luckyMode ? 'ON' : 'OFF';
+    document.getElementById('acStatus').innerText = autoClickerEnabled ? 'ON' : 'OFF';
+}
+function devMultiply(factor) { nuts = round(nuts * factor); UpdateValues(); Save(); }
+function toggleLuckyMode() { luckyMode = !luckyMode; document.getElementById('luckyStatus').innerText = luckyMode ? 'ON' : 'OFF'; }
+function toggleAutoClickerDev() {
+    if (!autoClickerUnlocked) { alert("Win 3 games of Rock Paper Scissors in a row to unlock this legitimately!"); return; }
+    autoClickerEnabled = !autoClickerEnabled; document.getElementById('acStatus').innerText = autoClickerEnabled ? 'ON' : 'OFF';
+}
+function spawnGoldenNut() {
+    if (goldenNutActive) return;
+    let el = document.createElement('div'); el.id = 'goldenNutEl'; el.innerHTML = '🥜';
+    el.style.cssText = 'position:fixed; top:50%; left:50%; font-size:50px; cursor:pointer; z-index:9998; filter: drop-shadow(0 0 10px gold);';
+    el.onclick = function () {
+        this.remove(); goldenNutActive = true; goldenNutTimeLeft = 60; goldenNutMultiplier = 10;
+        document.getElementById('goldenNutTimer').innerText = "Golden Nut: 60s"; UpdateDamage();
+    };
+    document.body.appendChild(el);
+}
+function toggleStats() {
+    let modal = document.getElementById('statsModal');
+    if (modal.style.display === 'none' || modal.style.display === '') {
+        document.getElementById('statsContent').innerHTML = `
+            <b>Total Nuts Earned:</b> ${kFormatter(totalNutsEarned)}<br>
+            <b>Current Nuts:</b> ${kFormatter(nuts)}<br>
+            <b>Total Clicks:</b> ${totalClicks.toLocaleString()}<br>
+            <b>Buildings Owned:</b> ${totalBuildingsOwned}<br>
+            <b>Upgrades Purchased:</b> ${totalUpgradesPurchased}<br>
+            <b>Current Level:</b> ${level}<br>
+            <b>Current XP:</b> ${xp} / ${levelAmount}<br>
+            <b>Highest Nuts/sec:</b> ${kFormatter(highestNutsPerSec)}<br>
+            <b>Highest Click Damage:</b> ${kFormatter(highestClickDamage)}<br>
+            <b>Play Time:</b> ${h}h ${m}m ${s}s<br>
+            <b>RPS Highest Streak:</b> ${rpsHighestStreak}`;
+        modal.style.display = 'block';
+    } else { modal.style.display = 'none'; }
+}
 
 Load();
-
-music.currentTime = musicProgress;
-
-//check if enough nuts to unlock things
-CheckAmounts();
-
-//fix stupid animation
-releaseAnimation();
-
-//mute twice to get value from save
-toggleMusic();
-toggleMusic();
-toggleAudio();
-toggleAudio();
-
-//disable clicking on menu by accident before opening
-document.getElementById('menuButton').disabled = true;
-document.getElementById('menuButton2').disabled = true;
-document.getElementById('menuButton3').disabled = true;
+toggleMusic(); toggleMusic(); toggleAudio(); toggleAudio();
+CheckAmounts(); releaseAnimation();
