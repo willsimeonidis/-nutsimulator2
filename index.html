@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 	<head>
 		<link rel="stylesheet" type="text/css" href="css/style.css"/>
@@ -22,14 +23,15 @@
 	<body>
 		<div id="container">
 			<main>
-				<div id="nutsim">
-					nut simulator v1.8
-				</div>
-				<div id="time">
-					played for 0:00:00
-				</div>
+				<div id="nutsim">nut simulator v2.0</div>
+				<div id="time">played for 0:00:00</div>
+				
 				<input type="file" name="file" id="customImage" style="position:absolute;right:20%;bottom:4%"/>
-				<label for="customImage" onmouseover="uploadHover()" onmouseleave="uploadLeave()" id="uploadLabel"><img src="images/upload.png" id="uploadIcon" style="transition: 0.5s;width:30px;height:30px;left:-2px;padding-right:10px;position:relative;top:2px"><span style="position:relative;top:4%">choose a custom nut image</span></label>
+				<label for="customImage" onmouseover="uploadHover()" onmouseleave="uploadLeave()" id="uploadLabel">
+					<img src="images/upload.png" id="uploadIcon" style="transition: 0.5s;width:30px;height:30px;left:-2px;padding-right:10px;position:relative;top:2px">
+					<span style="position:relative;top:4%">choose a custom nut image</span>
+				</label>
+
 				<div id="xptonextlevel">
 					<span style="position:relative;top:10%">xp to next level: <span id="xptonextlevelnumber">20</span></span>
 				</div>
@@ -40,48 +42,100 @@
 					<span style="position:relative;top:3%"><span id="multipliernumber">1x</span> bonus <br>nuts/sec</span>
 				</div>
 				<div id="bgbar"></div>
-				<div id="bar" style="text-align:center;overflow-x:visible;white-space:nowrap;transition:0.2s"><span style="position:relative;top:-0.2vw;margin-left:0.5vw">current xp: <span id="xp">0</span></span></div>
+				<div id="bar" style="text-align:center;overflow-x:visible;white-space:nowrap;transition:0.2s">
+					<span style="position:relative;top:-0.2vw;margin-left:0.5vw">current xp: <span id="xp">0</span></span>
+				</div>
 
 				<div class="textContainer">
 					<div class="item1">
 						<div id="things" style="font-size:2.5vw;font-weight:bold;position: relative;bottom: 8px;display:none">things</div>
+						
+						<!-- Page 1 Sidebar -->
 						<div class="buyNutKid" style="display:none">Nut Kids: <span id="nutKids">0</span> - <span id="nutKidTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutBoy" style="display:none">Nut Boys: <span id="nutBoys">0</span> - <span id="nutBoyTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutMan" style="display:none">Nut Men: <span id="nutMen">0</span> - <span id="nutManTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutFarm" style="display:none">Nut Farms: <span id="nutFarms">0</span> - <span id="nutFarmTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutFactory" style="display:none">Nut Factories: <span id="nutFactories">0</span> - <span id="nutFactoryTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutBank" style="display:none">Nut Banks: <span id="nutBanks">0</span> - <span id="nutBankTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutEmpire" style="display:none">Nut Empires: <span id="nutEmpires">0</span> - <span id="nutEmpireTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutWorldControl" style="display:none">Nut World Control: <span id="nutWorldControls">0</span> - <span id="nutWorldControlTotalDmg">1</span> n/s</div>
-
 						<div class="buyNutGalacticReign" style="display:none">Galactic Nut Reigns: <span id="nutGalacticReigns">0</span> - <span id="nutGalacticReignTotalDmg">1</span> n/s</div>
-
 						<div class="buyDeezNutGuy" style="display:none">Deez Nut Guys: <span id="deezNutGuys">0</span> - <span id="deezNutGuyTotalDmg">1</span> n/s</div>
-						
 						<div class="buyNutTimeTravel" style="display:none">Time Travelling Nuts: <span id="nutTimeTravels">0</span> - <span id="nutTimeTravelTotalDmg">1</span> n/s</div>
-						
 						<div class="buyNutUniversalDomination" style="display:none">Universal Nut Dominations: <span id="nutUniversalDominations">0</span> - <span id="nutUniversalDominationTotalDmg">1</span> n/s</div>
-						
 						<div class="buyNutGod" style="display:none">Nut Gods: <span id="nutGods">0</span> - <span id="nutGodTotalDmg">1</span> n/s</div>
-						
 						<div class="buyNutAfterlife" style="display:none">Nut Afterlives: <span id="nutAfterlives">0</span> - <span id="nutAfterlifeTotalDmg">1</span> n/s</div>
+
+						<!-- Page 2 Sidebar -->
+						<div class="buyNutMultiverse" style="display:none">Nut Multiverse: <span id="nutMultiverses">0</span> - <span id="nutMultiverseTotalDmg">0</span> n/s</div>
+						<div class="buyNutDimension" style="display:none">Nut Dimension: <span id="nutDimensions">0</span> - <span id="nutDimensionTotalDmg">0</span> n/s</div>
+						<div class="buyNutReality" style="display:none">Nut Reality: <span id="nutRealities">0</span> - <span id="nutRealityTotalDmg">0</span> n/s</div>
+						<div class="buyNutTimeline" style="display:none">Nut Timeline: <span id="nutTimelines">0</span> - <span id="nutTimelineTotalDmg">0</span> n/s</div>
+						<div class="buyNutSingularity" style="display:none">Nut Singularity: <span id="nutSingularities">0</span> - <span id="nutSingularityTotalDmg">0</span> n/s</div>
+						<div class="buyNutAscension" style="display:none">Nut Ascension: <span id="nutAscensions">0</span> - <span id="nutAscensionTotalDmg">0</span> n/s</div>
+						<div class="buyNutOmnipresence" style="display:none">Nut Omnipresence: <span id="nutOmnipresences">0</span> - <span id="nutOmnipresenceTotalDmg">0</span> n/s</div>
+						<div class="buyNutCreator" style="display:none">Nut Creator: <span id="nutCreators">0</span> - <span id="nutCreatorTotalDmg">0</span> n/s</div>
+						<div class="buyNutSimulation" style="display:none">Nut Simulation: <span id="nutSimulations">0</span> - <span id="nutSimulationTotalDmg">0</span> n/s</div>
+						<div class="buyNutDeveloper" style="display:none">Nut Developer: <span id="nutDevelopers">0</span> - <span id="nutDeveloperTotalDmg">0</span> n/s</div>
+						<div class="buyNutSourceCode" style="display:none">Nut Source Code: <span id="nutSourceCodes">0</span> - <span id="nutSourceCodeTotalDmg">0</span> n/s</div>
+						<div class="buyNutServer" style="display:none">Nut Server: <span id="nutServers">0</span> - <span id="nutServerTotalDmg">0</span> n/s</div>
+						<div class="buyNutInternet" style="display:none">Nut Internet: <span id="nutInternets">0</span> - <span id="nutInternetTotalDmg">0</span> n/s</div>
+						<div class="buyNutCivilization" style="display:none">Nut Civilization: <span id="nutCivilizations">0</span> - <span id="nutCivilizationTotalDmg">0</span> n/s</div>
+
+						<!-- Page 3 Sidebar -->
+						<div class="buyNutGalaxyCluster" style="display:none">Nut Galaxy Cluster: <span id="nutGalaxyClusters">0</span> - <span id="nutGalaxyClusterTotalDmg">0</span> n/s</div>
+						<div class="buyNutMegaverse" style="display:none">Nut Megaverse: <span id="nutMegaverses">0</span> - <span id="nutMegaverseTotalDmg">0</span> n/s</div>
+						<div class="buyNutHyperverse" style="display:none">Nut Hyperverse: <span id="nutHyperverses">0</span> - <span id="nutHyperverseTotalDmg">0</span> n/s</div>
+						<div class="buyNutInfinity" style="display:none">Nut Infinity: <span id="nutInfinitys">0</span> - <span id="nutInfinityTotalDmg">0</span> n/s</div>
+						<div class="buyNutEternality" style="display:none">Nut Eternality: <span id="nutEternalities">0</span> - <span id="nutEternalityTotalDmg">0</span> n/s</div>
+						<div class="buyNutBeyond" style="display:none">Nut Beyond: <span id="nutBeyonds">0</span> - <span id="nutBeyondTotalDmg">0</span> n/s</div>
+						<div class="buyCosmicNutEntity" style="display:none">Cosmic Nut Entity: <span id="cosmicNutEntitys">0</span> - <span id="cosmicNutEntityTotalDmg">0</span> n/s</div>
+						<div class="buyNutOverlord" style="display:none">Nut Overlord: <span id="nutOverlords">0</span> - <span id="nutOverlordTotalDmg">0</span> n/s</div>
+						<div class="buyNutArchitect" style="display:none">Nut Architect: <span id="nutArchitects">0</span> - <span id="nutArchitectTotalDmg">0</span> n/s</div>
+						<div class="buyNutFabricator" style="display:none">Nut Fabricator: <span id="nutFabricators">0</span> - <span id="nutFabricatorTotalDmg">0</span> n/s</div>
+						<div class="buyNutNexus" style="display:none">Nut Nexus: <span id="nutNexuses">0</span> - <span id="nutNexusTotalDmg">0</span> n/s</div>
+						<div class="buyNutPrime" style="display:none">Nut Prime: <span id="nutPrimes">0</span> - <span id="nutPrimeTotalDmg">0</span> n/s</div>
+						<div class="buyNutOmega" style="display:none">Nut Omega: <span id="nutOmegas">0</span> - <span id="nutOmegaTotalDmg">0</span> n/s</div>
+						<div class="buyNutTranscendence" style="display:none">Nut Transcendence: <span id="nutTranscendences">0</span> - <span id="nutTranscendenceTotalDmg">0</span> n/s</div>
+
+						<!-- Page 4 Sidebar -->
+						<div class="buyNutSupernova" style="display:none">Nut Supernova: <span id="nutSupernovas">0</span> - <span id="nutSupernovaTotalDmg">0</span> n/s</div>
+						<div class="buyNutVoid" style="display:none">Nut Void: <span id="nutVoids">0</span> - <span id="nutVoidTotalDmg">0</span> n/s</div>
+						<div class="buyNutAncientOne" style="display:none">Nut Ancient One: <span id="nutAncientOnes">0</span> - <span id="nutAncientOneTotalDmg">0</span> n/s</div>
+						<div class="buyNutMatrix" style="display:none">Nut Matrix: <span id="nutMatrixs">0</span> - <span id="nutMatrixTotalDmg">0</span> n/s</div>
+						<div class="buyNutCreatorPrime" style="display:none">Nut Creator Prime: <span id="nutCreatorPrimes">0</span> - <span id="nutCreatorPrimeTotalDmg">0</span> n/s</div>
+						<div class="buyNutSupremeBeing" style="display:none">Nut Supreme Being: <span id="nutSupremeBeings">0</span> - <span id="nutSupremeBeingTotalDmg">0</span> n/s</div>
+						<div class="buyNutQuantumCore" style="display:none">Nut Quantum Core: <span id="nutQuantumCores">0</span> - <span id="nutQuantumCoreTotalDmg">0</span> n/s</div>
+						<div class="buyNutUniversalEngine" style="display:none">Nut Universal Engine: <span id="nutUniversalEngines">0</span> - <span id="nutUniversalEngineTotalDmg">0</span> n/s</div>
+						<div class="buyNutDimensionalRift" style="display:none">Nut Dimensional Rift: <span id="nutDimensionalRifts">0</span> - <span id="nutDimensionalRiftTotalDmg">0</span> n/s</div>
+						<div class="buyNutChaosLord" style="display:none">Nut Chaos Lord: <span id="nutChaosLords">0</span> - <span id="nutChaosLordTotalDmg">0</span> n/s</div>
+						<div class="buyNutTimeEmperor" style="display:none">Nut Time Emperor: <span id="nutTimeEmperors">0</span> - <span id="nutTimeEmperorTotalDmg">0</span> n/s</div>
+						<div class="buyNutInfiniteSource" style="display:none">Nut Infinite Source: <span id="nutInfiniteSources">0</span> - <span id="nutInfiniteSourceTotalDmg">0</span> n/s</div>
+						<div class="buyNutEternalRealm" style="display:none">Nut Eternal Realm: <span id="nutEternalRealms">0</span> - <span id="nutEternalRealmTotalDmg">0</span> n/s</div>
+						<div class="buyNutMastermind" style="display:none">Nut Mastermind: <span id="nutMasterminds">0</span> - <span id="nutMastermindTotalDmg">0</span> n/s</div>
+
+						<!-- Page 5 Sidebar -->
+						<div class="buyNutFinalForm" style="display:none">Nut Final Form: <span id="nutFinalForms">0</span> - <span id="nutFinalFormTotalDmg">0</span> n/s</div>
+						<div class="buyNutGodfather" style="display:none">Nut Godfather: <span id="nutGodfathers">0</span> - <span id="nutGodfatherTotalDmg">0</span> n/s</div>
+						<div class="buyNutUltraHyperMegaNut" style="display:none">Ultra Hyper Mega Nut: <span id="nutUltraHyperMegaNuts">0</span> - <span id="nutUltraHyperMegaNutTotalDmg">0</span> n/s</div>
+						<div class="buyNutEndgame" style="display:none">Nut Endgame: <span id="nutEndgames">0</span> - <span id="nutEndgameTotalDmg">0</span> n/s</div>
+						<div class="buyNutBeyondEndgame" style="display:none">Nut Beyond Endgame: <span id="nutBeyondEndgames">0</span> - <span id="nutBeyondEndgameTotalDmg">0</span> n/s</div>
+						<div class="buyNutAscendedOne" style="display:none">Nut Ascended One: <span id="nutAscendedOnes">0</span> - <span id="nutAscendedOneTotalDmg">0</span> n/s</div>
+						<div class="buyNutEldritchNut" style="display:none">Nut Eldritch Nut: <span id="nutEldritchNuts">0</span> - <span id="nutEldritchNutTotalDmg">0</span> n/s</div>
+						<div class="buyNutCelestialNut" style="display:none">Nut Celestial Nut: <span id="nutCelestialNuts">0</span> - <span id="nutCelestialNutTotalDmg">0</span> n/s</div>
+						<div class="buyNutUnstoppableNut" style="display:none">Nut Unstoppable Nut: <span id="nutUnstoppableNuts">0</span> - <span id="nutUnstoppableNutTotalDmg">0</span> n/s</div>
+						<div class="buyNutOmegaPrime" style="display:none">Nut Omega Prime: <span id="nutOmegaPrimes">0</span> - <span id="nutOmegaPrimeTotalDmg">0</span> n/s</div>
+						<div class="buyNutEternalKing" style="display:none">Nut Eternal King: <span id="nutEternalKings">0</span> - <span id="nutEternalKingTotalDmg">0</span> n/s</div>
+						<div class="buyNutCreatorSupreme" style="display:none">Nut Creator Supreme: <span id="nutCreatorSupremes">0</span> - <span id="nutCreatorSupremeTotalDmg">0</span> n/s</div>
+						<div class="buyNutLegend" style="display:none">Nut Legend: <span id="nutLegends">0</span> - <span id="nutLegendTotalDmg">0</span> n/s</div>
+						<div class="buyThomasesNut" style="display:none">Thomas's Nut: <span id="thomasesNuts">0</span> - <span id="thomasesNutTotalDmg">0</span> n/s</div>
+
 						<div style="display:none">
-						<div class="buyNutBoyBonus" style="display:none">Bigger Nuts: <span id="nutBoyBonuses">0</span></div>
-						
-						<div class="buyClick" style="display:none">Powerful Clicks: <span id="clickUpgrades">0</span> - <span id="clickUpgradeDamage">1</span> click bonus</div>
-
-						<div class="buyClick2" style="display:none">Big Boy Clicks: <span id="clickUpgrades2">0</span> - <span id="clickUpgrade2Damage">1</span> click bonus</div>
-
-						<div class="buyAllUpgrade" style="display:none">Nut Masteries: <span id="allUpgrades">0</span></div>
-						
-						<div class="buyClick3" style="display:none">Nuclear Clicks: <span id="clickUpgrades3">0</span> - <span id="clickUpgrade3Damage">1</span> click bonus</div>
+							<div class="buyNutBoyBonus" style="display:none">Bigger Nuts: <span id="nutBoyBonuses">0</span></div>
+							<div class="buyClick" style="display:none">Powerful Clicks: <span id="clickUpgrades">0</span> - <span id="clickUpgradeDamage">1</span> click bonus</div>
+							<div class="buyClick2" style="display:none">Big Boy Clicks: <span id="clickUpgrades2">0</span> - <span id="clickUpgrade2Damage">1</span> click bonus</div>
+							<div class="buyAllUpgrade" style="display:none">Nut Masteries: <span id="allUpgrades">0</span></div>
+							<div class="buyClick3" style="display:none">Nuclear Clicks: <span id="clickUpgrades3">0</span> - <span id="clickUpgrade3Damage">1</span> click bonus</div>
 						</div>
 					</div>
 
@@ -105,8 +159,8 @@
 				</div>
 
 				<!--the big nut-->
-				<div onmousedown="return false"><!--disable dragging-->
-				<img src="images/icon.png" onmousedown="clickAnimation();clickOnButton()" onmouseup="releaseAnimation();pressed=false" onmouseleave="releaseAnimation();pressed=false" id="middleNut">
+				<div onmousedown="return false">
+					<img src="images/icon.png" onmousedown="clickAnimation();clickOnButton()" onmouseup="releaseAnimation();pressed=false" onmouseleave="releaseAnimation();pressed=false" id="middleNut">
 					<div id="middleNutContent">
 						<div id="middleNutCounter">Nuts: <span id="nuts">0</span> <span style="position:relative;bottom:5px;align:left;font-size:1vw" id="damageAdded">+ 0/sec</span></div>
 						<div id="amountAdded"></div>
@@ -115,21 +169,92 @@
 				</div>
 
 				<div id="middle">
-					<!--<button onclick="clickOnButton()" class="clickButton" id="middleNut">click</button>-->
-					<button onclick="buy('nutKid')" class="buyNutKid" style="display:none;background-color: #EB9532"><b>Nut Kid</b><br>(+<span id="nutKidDamage">0.1</span> nuts/sec)<br>- <span id="nutKidCost">15</span> nuts</button>
-					<button onclick="buy('nutBoy')" class="buyNutBoy" style="display:none;background-color: #F39C12"><b>Nut Boy</b><br>(+<span id="nutBoyBonusTotal">1</span> nuts/sec)<br>- <span id="nutBoyCost">50</span> nuts</button>
-					<button onclick="buy('nutMan')" class="buyNutMan" style="display:none;background-color: #87D37C"><b>Nut Man</b><br>(+<span id="nutManDamage"> </span> nuts/sec)<br>- <span id="nutManCost">1000</span> nuts</button>
-					<button onclick="buy('nutFarm')" class="buyNutFarm" style="display:none;background-color: #26A65B"><b>Nut Farm</b><br>(+<span id="nutFarmDamage"> </span> nuts/sec)<br>- <span id="nutFarmCost">13000</span> nuts</button>
-					<button onclick="buy('nutFactory')" class="buyNutFactory" style="display:none;background-color: #03C9A9"><b>Nut Factory</b><br>(+<span id="nutFactoryDamage"> </span> nuts/sec)<br>- <span id="nutFactoryCost">150000</span> nuts</button>
-					<button onclick="buy('nutBank')" class="buyNutBank" style="display:none;background-color: #5C97BF"><b>Nut Bank</b><br>(+<span id="nutBankDamage"> </span> nuts/sec)<br>- <span id="nutBankCost">1400000</span> nuts</button>
-					<button onclick="buy('nutEmpire')" class="buyNutEmpire" style="display:none;background-color: #1F3A93"><b>Nut Empire</b><br>(+<span id="nutEmpireDamage"> </span> nuts/sec)<br>- <span id="nutEmpireCost">20000000</span> nuts</button>
-					<button onclick="buy('nutWorldControl')" class="buyNutWorldControl" style="display:none;background-color: #9B59B6"><b>World Nut Control</b><br>(+<span id="nutWorldControlDamage"> </span> nuts/sec)<br>- <span id="nutWorldControlCost">330000000</span> nuts</button>
-					<button onclick="buy('nutGalacticReign')" class="buyNutGalacticReign" style="display:none;background-color: #F62459"><b>Galactic Nut Reign</b><br>(+<span id="nutGalacticReignDamage"> </span> nuts/sec)<br>- <span id="nutGalacticReignCost">5100000000</span> nuts</button>
-					<button onclick="buy('deezNutGuy')" class="buyDeezNutGuy" style="display:none;background-color: #F22613"><b>Deez Nut Guy</b><br>(+<span id="deezNutGuyDamage"> </span> nuts/sec)<br>- <span id="deezNutGuyCost">75000000000</span> nuts</button>
-					<button onclick="buy('nutTimeTravel')" class="buyNutTimeTravel" style="display:none;background-color: #96281B"><b>Time Travelling Nuts</b><br>(+<span id="nutTimeTravelDamage"> </span> nuts/sec)<br>- <span id="nutTimeTravelCost">1000000000000</span> nuts</button>
-					<button onclick="buy('nutUniversalDomination')" class="buyNutUniversalDomination" style="display:none;background-color: #72231a"><b>Universal Nut Domination</b><br>(+<span id="nutUniversalDominationDamage"> </span> nuts/sec)<br>- <span id="nutUniversalDominationCost">40000000000000</span> nuts</button>
-					<button onclick="buy('nutGod')" class="buyNutGod" style="display:none;background-color: #2d0e0b"><b>Nut God</b><br>(+<span id="nutGodDamage"> </span> nuts/sec)<br>- <span id="nutGodCost">170000000000000</span> nuts</button>
-					<button onclick="buy('nutAfterlife')" id="redglow" class="buyNutAfterlife" style="display:none;background-image:url('images/colours.gif');-webkit-backface-visibility: hidden;"><b>Nut Afterlife</b><br>(+<span id="nutAfterlifeDamage"> </span> nuts/sec)<br>- <span id="nutAfterlifeCost">2000000000000000</span> nuts</button>
+					<!-- PAGE 1 -->
+					<button onclick="buy('nutKid')" class="building-btn buyNutKid" data-page="1" style="display:none;background-color: #EB9532"><b>Nut Kid</b><br>(+<span id="nutKidDamage">0.1</span> n/s)<br>- <span id="nutKidCost">15</span> nuts</button>
+					<button onclick="buy('nutBoy')" class="building-btn buyNutBoy" data-page="1" style="display:none;background-color: #F39C12"><b>Nut Boy</b><br>(+<span id="nutBoyBonusTotal">1</span> n/s)<br>- <span id="nutBoyCost">50</span> nuts</button>
+					<button onclick="buy('nutMan')" class="building-btn buyNutMan" data-page="1" style="display:none;background-color: #87D37C"><b>Nut Man</b><br>(+<span id="nutManDamage"> </span> n/s)<br>- <span id="nutManCost">1000</span> nuts</button>
+					<button onclick="buy('nutFarm')" class="building-btn buyNutFarm" data-page="1" style="display:none;background-color: #26A65B"><b>Nut Farm</b><br>(+<span id="nutFarmDamage"> </span> n/s)<br>- <span id="nutFarmCost">13000</span> nuts</button>
+					<button onclick="buy('nutFactory')" class="building-btn buyNutFactory" data-page="1" style="display:none;background-color: #03C9A9"><b>Nut Factory</b><br>(+<span id="nutFactoryDamage"> </span> n/s)<br>- <span id="nutFactoryCost">150000</span> nuts</button>
+					<button onclick="buy('nutBank')" class="building-btn buyNutBank" data-page="1" style="display:none;background-color: #5C97BF"><b>Nut Bank</b><br>(+<span id="nutBankDamage"> </span> n/s)<br>- <span id="nutBankCost">1400000</span> nuts</button>
+					<button onclick="buy('nutEmpire')" class="building-btn buyNutEmpire" data-page="1" style="display:none;background-color: #1F3A93"><b>Nut Empire</b><br>(+<span id="nutEmpireDamage"> </span> n/s)<br>- <span id="nutEmpireCost">20000000</span> nuts</button>
+					<button onclick="buy('nutWorldControl')" class="building-btn buyNutWorldControl" data-page="1" style="display:none;background-color: #9B59B6"><b>World Nut Control</b><br>(+<span id="nutWorldControlDamage"> </span> n/s)<br>- <span id="nutWorldControlCost">330000000</span> nuts</button>
+					<button onclick="buy('nutGalacticReign')" class="building-btn buyNutGalacticReign" data-page="1" style="display:none;background-color: #F62459"><b>Galactic Nut Reign</b><br>(+<span id="nutGalacticReignDamage"> </span> n/s)<br>- <span id="nutGalacticReignCost">1500000000</span> nuts</button>
+					<button onclick="buy('deezNutGuy')" class="building-btn buyDeezNutGuy" data-page="1" style="display:none;background-color: #F22613"><b>Deez Nut Guy</b><br>(+<span id="deezNutGuyDamage"> </span> n/s)<br>- <span id="deezNutGuyCost">75000000000</span> nuts</button>
+					<button onclick="buy('nutTimeTravel')" class="building-btn buyNutTimeTravel" data-page="1" style="display:none;background-color: #96281B"><b>Time Travelling Nuts</b><br>(+<span id="nutTimeTravelDamage"> </span> n/s)<br>- <span id="nutTimeTravelCost">1000000000000</span> nuts</button>
+					<button onclick="buy('nutUniversalDomination')" class="building-btn buyNutUniversalDomination" data-page="1" style="display:none;background-color: #72231a"><b>Universal Nut Domination</b><br>(+<span id="nutUniversalDominationDamage"> </span> n/s)<br>- <span id="nutUniversalDominationCost">40000000000000</span> nuts</button>
+					<button onclick="buy('nutGod')" class="building-btn buyNutGod" data-page="1" style="display:none;background-color: #2d0e0b"><b>Nut God</b><br>(+<span id="nutGodDamage"> </span> n/s)<br>- <span id="nutGodCost">170000000000000</span> nuts</button>
+					<button onclick="buy('nutAfterlife')" id="redglow" class="building-btn buyNutAfterlife" data-page="1" style="display:none;background-image:url('images/colours.gif');-webkit-backface-visibility: hidden;"><b>Nut Afterlife</b><br>(+<span id="nutAfterlifeDamage"> </span> n/s)<br>- <span id="nutAfterlifeCost">2000000000000000</span> nuts</button>
+
+					<!-- PAGE 2 -->
+					<button onclick="buy('nutMultiverse')" class="building-btn buyNutMultiverse" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Multiverse</b><br>(+<span id="nutMultiverseDamage"> </span> n/s)<br>- <span id="nutMultiverseCost">1e15</span> nuts</button>
+					<button onclick="buy('nutDimension')" class="building-btn buyNutDimension" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Dimension</b><br>(+<span id="nutDimensionDamage"> </span> n/s)<br>- <span id="nutDimensionCost">5e15</span> nuts</button>
+					<button onclick="buy('nutReality')" class="building-btn buyNutReality" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Reality</b><br>(+<span id="nutRealityDamage"> </span> n/s)<br>- <span id="nutRealityCost">2e16</span> nuts</button>
+					<button onclick="buy('nutTimeline')" class="building-btn buyNutTimeline" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Timeline</b><br>(+<span id="nutTimelineDamage"> </span> n/s)<br>- <span id="nutTimelineCost">1e17</span> nuts</button>
+					<button onclick="buy('nutSingularity')" class="building-btn buyNutSingularity" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Singularity</b><br>(+<span id="nutSingularityDamage"> </span> n/s)<br>- <span id="nutSingularityCost">5e17</span> nuts</button>
+					<button onclick="buy('nutAscension')" class="building-btn buyNutAscension" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Ascension</b><br>(+<span id="nutAscensionDamage"> </span> n/s)<br>- <span id="nutAscensionCost">2e18</span> nuts</button>
+					<button onclick="buy('nutOmnipresence')" class="building-btn buyNutOmnipresence" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Omnipresence</b><br>(+<span id="nutOmnipresenceDamage"> </span> n/s)<br>- <span id="nutOmnipresenceCost">1e19</span> nuts</button>
+					<button onclick="buy('nutCreator')" class="building-btn buyNutCreator" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Creator</b><br>(+<span id="nutCreatorDamage"> </span> n/s)<br>- <span id="nutCreatorCost">5e19</span> nuts</button>
+					<button onclick="buy('nutSimulation')" class="building-btn buyNutSimulation" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Simulation</b><br>(+<span id="nutSimulationDamage"> </span> n/s)<br>- <span id="nutSimulationCost">2e20</span> nuts</button>
+					<button onclick="buy('nutDeveloper')" class="building-btn buyNutDeveloper" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Developer</b><br>(+<span id="nutDeveloperDamage"> </span> n/s)<br>- <span id="nutDeveloperCost">1e21</span> nuts</button>
+					<button onclick="buy('nutSourceCode')" class="building-btn buyNutSourceCode" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Source Code</b><br>(+<span id="nutSourceCodeDamage"> </span> n/s)<br>- <span id="nutSourceCodeCost">5e21</span> nuts</button>
+					<button onclick="buy('nutServer')" class="building-btn buyNutServer" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Server</b><br>(+<span id="nutServerDamage"> </span> n/s)<br>- <span id="nutServerCost">2e22</span> nuts</button>
+					<button onclick="buy('nutInternet')" class="building-btn buyNutInternet" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Internet</b><br>(+<span id="nutInternetDamage"> </span> n/s)<br>- <span id="nutInternetCost">1e23</span> nuts</button>
+					<button onclick="buy('nutCivilization')" class="building-btn buyNutCivilization" data-page="2" style="display:none;background-color: #2C3E50; color: white;"><b>Nut Civilization</b><br>(+<span id="nutCivilizationDamage"> </span> n/s)<br>- <span id="nutCivilizationCost">5e23</span> nuts</button>
+
+					<!-- PAGE 3 -->
+					<button onclick="buy('nutGalaxyCluster')" class="building-btn buyNutGalaxyCluster" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Galaxy Cluster</b><br>(+<span id="nutGalaxyClusterDamage"> </span> n/s)<br>- <span id="nutGalaxyClusterCost">2e24</span> nuts</button>
+					<button onclick="buy('nutMegaverse')" class="building-btn buyNutMegaverse" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Megaverse</b><br>(+<span id="nutMegaverseDamage"> </span> n/s)<br>- <span id="nutMegaverseCost">1e25</span> nuts</button>
+					<button onclick="buy('nutHyperverse')" class="building-btn buyNutHyperverse" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Hyperverse</b><br>(+<span id="nutHyperverseDamage"> </span> n/s)<br>- <span id="nutHyperverseCost">5e25</span> nuts</button>
+					<button onclick="buy('nutInfinity')" class="building-btn buyNutInfinity" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Infinity</b><br>(+<span id="nutInfinityDamage"> </span> n/s)<br>- <span id="nutInfinityCost">2e26</span> nuts</button>
+					<button onclick="buy('nutEternality')" class="building-btn buyNutEternality" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Eternality</b><br>(+<span id="nutEternalityDamage"> </span> n/s)<br>- <span id="nutEternalityCost">1e27</span> nuts</button>
+					<button onclick="buy('nutBeyond')" class="building-btn buyNutBeyond" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Beyond</b><br>(+<span id="nutBeyondDamage"> </span> n/s)<br>- <span id="nutBeyondCost">5e27</span> nuts</button>
+					<button onclick="buy('cosmicNutEntity')" class="building-btn buyCosmicNutEntity" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Cosmic Nut Entity</b><br>(+<span id="cosmicNutEntityDamage"> </span> n/s)<br>- <span id="cosmicNutEntityCost">2e28</span> nuts</button>
+					<button onclick="buy('nutOverlord')" class="building-btn buyNutOverlord" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Overlord</b><br>(+<span id="nutOverlordDamage"> </span> n/s)<br>- <span id="nutOverlordCost">1e29</span> nuts</button>
+					<button onclick="buy('nutArchitect')" class="building-btn buyNutArchitect" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Architect</b><br>(+<span id="nutArchitectDamage"> </span> n/s)<br>- <span id="nutArchitectCost">5e29</span> nuts</button>
+					<button onclick="buy('nutFabricator')" class="building-btn buyNutFabricator" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Fabricator</b><br>(+<span id="nutFabricatorDamage"> </span> n/s)<br>- <span id="nutFabricatorCost">2e30</span> nuts</button>
+					<button onclick="buy('nutNexus')" class="building-btn buyNutNexus" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Nexus</b><br>(+<span id="nutNexusDamage"> </span> n/s)<br>- <span id="nutNexusCost">1e31</span> nuts</button>
+					<button onclick="buy('nutPrime')" class="building-btn buyNutPrime" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Prime</b><br>(+<span id="nutPrimeDamage"> </span> n/s)<br>- <span id="nutPrimeCost">5e31</span> nuts</button>
+					<button onclick="buy('nutOmega')" class="building-btn buyNutOmega" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Omega</b><br>(+<span id="nutOmegaDamage"> </span> n/s)<br>- <span id="nutOmegaCost">2e32</span> nuts</button>
+					<button onclick="buy('nutTranscendence')" class="building-btn buyNutTranscendence" data-page="3" style="display:none;background-color: #8E44AD; color: white;"><b>Nut Transcendence</b><br>(+<span id="nutTranscendenceDamage"> </span> n/s)<br>- <span id="nutTranscendenceCost">1e33</span> nuts</button>
+
+					<!-- PAGE 4 -->
+					<button onclick="buy('nutSupernova')" class="building-btn buyNutSupernova" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Supernova</b><br>(+<span id="nutSupernovaDamage"> </span> n/s)<br>- <span id="nutSupernovaCost">5e33</span> nuts</button>
+					<button onclick="buy('nutVoid')" class="building-btn buyNutVoid" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Void</b><br>(+<span id="nutVoidDamage"> </span> n/s)<br>- <span id="nutVoidCost">2e34</span> nuts</button>
+					<button onclick="buy('nutAncientOne')" class="building-btn buyNutAncientOne" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Ancient One</b><br>(+<span id="nutAncientOneDamage"> </span> n/s)<br>- <span id="nutAncientOneCost">1e35</span> nuts</button>
+					<button onclick="buy('nutMatrix')" class="building-btn buyNutMatrix" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Matrix</b><br>(+<span id="nutMatrixDamage"> </span> n/s)<br>- <span id="nutMatrixCost">5e35</span> nuts</button>
+					<button onclick="buy('nutCreatorPrime')" class="building-btn buyNutCreatorPrime" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Creator Prime</b><br>(+<span id="nutCreatorPrimeDamage"> </span> n/s)<br>- <span id="nutCreatorPrimeCost">2e36</span> nuts</button>
+					<button onclick="buy('nutSupremeBeing')" class="building-btn buyNutSupremeBeing" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Supreme Being</b><br>(+<span id="nutSupremeBeingDamage"> </span> n/s)<br>- <span id="nutSupremeBeingCost">1e37</span> nuts</button>
+					<button onclick="buy('nutQuantumCore')" class="building-btn buyNutQuantumCore" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Quantum Core</b><br>(+<span id="nutQuantumCoreDamage"> </span> n/s)<br>- <span id="nutQuantumCoreCost">5e37</span> nuts</button>
+					<button onclick="buy('nutUniversalEngine')" class="building-btn buyNutUniversalEngine" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Universal Engine</b><br>(+<span id="nutUniversalEngineDamage"> </span> n/s)<br>- <span id="nutUniversalEngineCost">2e38</span> nuts</button>
+					<button onclick="buy('nutDimensionalRift')" class="building-btn buyNutDimensionalRift" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Dimensional Rift</b><br>(+<span id="nutDimensionalRiftDamage"> </span> n/s)<br>- <span id="nutDimensionalRiftCost">1e39</span> nuts</button>
+					<button onclick="buy('nutChaosLord')" class="building-btn buyNutChaosLord" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Chaos Lord</b><br>(+<span id="nutChaosLordDamage"> </span> n/s)<br>- <span id="nutChaosLordCost">5e39</span> nuts</button>
+					<button onclick="buy('nutTimeEmperor')" class="building-btn buyNutTimeEmperor" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Time Emperor</b><br>(+<span id="nutTimeEmperorDamage"> </span> n/s)<br>- <span id="nutTimeEmperorCost">2e40</span> nuts</button>
+					<button onclick="buy('nutInfiniteSource')" class="building-btn buyNutInfiniteSource" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Infinite Source</b><br>(+<span id="nutInfiniteSourceDamage"> </span> n/s)<br>- <span id="nutInfiniteSourceCost">1e41</span> nuts</button>
+					<button onclick="buy('nutEternalRealm')" class="building-btn buyNutEternalRealm" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Eternal Realm</b><br>(+<span id="nutEternalRealmDamage"> </span> n/s)<br>- <span id="nutEternalRealmCost">5e41</span> nuts</button>
+					<button onclick="buy('nutMastermind')" class="building-btn buyNutMastermind" data-page="4" style="display:none;background-color: #2C2C2C; color: white;"><b>Nut Mastermind</b><br>(+<span id="nutMastermindDamage"> </span> n/s)<br>- <span id="nutMastermindCost">2e42</span> nuts</button>
+
+					<!-- PAGE 5 -->
+					<button onclick="buy('nutFinalForm')" class="building-btn buyNutFinalForm" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Final Form</b><br>(+<span id="nutFinalFormDamage"> </span> n/s)<br>- <span id="nutFinalFormCost">1e43</span> nuts</button>
+					<button onclick="buy('nutGodfather')" class="building-btn buyNutGodfather" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Godfather</b><br>(+<span id="nutGodfatherDamage"> </span> n/s)<br>- <span id="nutGodfatherCost">5e43</span> nuts</button>
+					<button onclick="buy('nutUltraHyperMegaNut')" class="building-btn buyNutUltraHyperMegaNut" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Ultra Hyper Mega Nut</b><br>(+<span id="nutUltraHyperMegaNutDamage"> </span> n/s)<br>- <span id="nutUltraHyperMegaNutCost">2e44</span> nuts</button>
+					<button onclick="buy('nutEndgame')" class="building-btn buyNutEndgame" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Endgame</b><br>(+<span id="nutEndgameDamage"> </span> n/s)<br>- <span id="nutEndgameCost">1e45</span> nuts</button>
+					<button onclick="buy('nutBeyondEndgame')" class="building-btn buyNutBeyondEndgame" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Beyond Endgame</b><br>(+<span id="nutBeyondEndgameDamage"> </span> n/s)<br>- <span id="nutBeyondEndgameCost">5e45</span> nuts</button>
+					<button onclick="buy('nutAscendedOne')" class="building-btn buyNutAscendedOne" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Ascended One</b><br>(+<span id="nutAscendedOneDamage"> </span> n/s)<br>- <span id="nutAscendedOneCost">2e46</span> nuts</button>
+					<button onclick="buy('nutEldritchNut')" class="building-btn buyNutEldritchNut" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Eldritch Nut</b><br>(+<span id="nutEldritchNutDamage"> </span> n/s)<br>- <span id="nutEldritchNutCost">1e47</span> nuts</button>
+					<button onclick="buy('nutCelestialNut')" class="building-btn buyNutCelestialNut" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Celestial Nut</b><br>(+<span id="nutCelestialNutDamage"> </span> n/s)<br>- <span id="nutCelestialNutCost">5e47</span> nuts</button>
+					<button onclick="buy('nutUnstoppableNut')" class="building-btn buyNutUnstoppableNut" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Unstoppable Nut</b><br>(+<span id="nutUnstoppableNutDamage"> </span> n/s)<br>- <span id="nutUnstoppableNutCost">2e48</span> nuts</button>
+					<button onclick="buy('nutOmegaPrime')" class="building-btn buyNutOmegaPrime" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Omega Prime</b><br>(+<span id="nutOmegaPrimeDamage"> </span> n/s)<br>- <span id="nutOmegaPrimeCost">1e49</span> nuts</button>
+					<button onclick="buy('nutEternalKing')" class="building-btn buyNutEternalKing" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Eternal King</b><br>(+<span id="nutEternalKingDamage"> </span> n/s)<br>- <span id="nutEternalKingCost">5e49</span> nuts</button>
+					<button onclick="buy('nutCreatorSupreme')" class="building-btn buyNutCreatorSupreme" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Creator Supreme</b><br>(+<span id="nutCreatorSupremeDamage"> </span> n/s)<br>- <span id="nutCreatorSupremeCost">2e50</span> nuts</button>
+					<button onclick="buy('nutLegend')" class="building-btn buyNutLegend" data-page="5" style="display:none;background-color: #D4AF37; color: black;"><b>Nut Legend</b><br>(+<span id="nutLegendDamage"> </span> n/s)<br>- <span id="nutLegendCost">1e51</span> nuts</button>
+					<button onclick="buy('thomasesNut')" id="thomasesNut" class="building-btn buyThomasesNut" data-page="5" style="display:none;"><b>Thomas's Nut</b><br>(+<span id="thomasesNutDamage"> </span> n/s)<br>- <span id="thomasesNutCost">1e60</span> nuts</button>
+
+					<!-- PAGINATION CONTROLS -->
+					<div class="building-pagination">
+						<button onclick="changeBuildingPage(-1)">◀ Previous</button>
+						<span id="buildingPageIndicator" style="color: white; font-weight: bold; font-size: 1.2vw;">Page 1 / 5</span>
+						<button onclick="changeBuildingPage(1)">Next ▶</button>
+					</div>
 				</div>
 
 				<div id="bottomLeft">
@@ -148,60 +273,41 @@
 				<div id="bottomRight" align="right">
 					<span id="saved"></span>
 				</div>
+				
 				<button onclick="ShowGambling()" id="gamblingButton" style="display:none;position:absolute;top:1.2vw;left:20vw;background-color:#D35400">gambling</button>
 				<div id="gambling">
 					<div style="font-size:2.5vw;font-weight:bold;position:relative;bottom:8px;text-align:center">nut gambling</div>
 					exact nuts: <span id="nutsGamble" style="pointer-events:auto">0</span>
 					<br>
-
 					<hr size="1" noshade color=black>
-					25% chance to get 3x
-					<br>
-					<button onclick="Gamble(1)" style="position:relative;top:-0.5vw;width:100%;background-color:#bababa">gamble</button>
-					<br>
-
+					25% chance to get 3x<br>
+					<button onclick="Gamble(1)" style="position:relative;top:-0.5vw;width:100%;background-color:#bababa">gamble</button><br>
 					<hr size="1" noshade color=black>
-					12% chance to get 6x
-					<br>
-					<button onclick="Gamble(2)" style="position:relative;top:-0.5vw;width:100%;background-color:#a3a3a3">gamble</button>
-					<br>
-
+					12% chance to get 6x<br>
+					<button onclick="Gamble(2)" style="position:relative;top:-0.5vw;width:100%;background-color:#a3a3a3">gamble</button><br>
 					<hr size="1" noshade color=black>
-					6% chance to get 12x
-					<br>
-					<button onclick="Gamble(3)" style="position:relative;top:-0.5vw;width:100%;background-color:#777777">gamble</button>
-					<br>
-
+					6% chance to get 12x<br>
+					<button onclick="Gamble(3)" style="position:relative;top:-0.5vw;width:100%;background-color:#777777">gamble</button><br>
 					<hr size="1" noshade color=black>
-					3% chance to get 24x
-					<br>
-					<button onclick="Gamble(4)" style="position:relative;top:-0.5vw;width:100%;background-color:#595959">gamble</button>
-					<br>
-
+					3% chance to get 24x<br>
+					<button onclick="Gamble(4)" style="position:relative;top:-0.5vw;width:100%;background-color:#595959">gamble</button><br>
 					<hr size="1" noshade color=black>
-					1% chance to get 50x
-					<br>
-					<button onclick="Gamble(5)" style="position:relative;top:-0.5vw;width:100%;background-color:#262626">gamble</button>
-					<br>
-
+					1% chance to get 50x<br>
+					<button onclick="Gamble(5)" style="position:relative;top:-0.5vw;width:100%;background-color:#262626">gamble</button><br>
 					<hr size="1" noshade color=black>
-					scissors paper rock for 2.5x nuts
-					<br>
+					scissors paper rock for 2.5x nuts<br>
 					<button onclick="ScissorsPaperRock('scissors')" style="position:relative;top:-0.5vw;width:32.3%;background-color:#7f8c8d">scissors</button>
 					<button onclick="ScissorsPaperRock('paper')" style="position:relative;top:-0.5vw;width:32.3%;background-color:#95a5a6">paper</button>
 					<button onclick="ScissorsPaperRock('rock')" style="position:relative;top:-0.5vw;width:32.3%;background-color:#2c3e50">rock</button>
 					<br>
 				</div>
+
 				<button onclick="ShowPrestige()" id="prestigeButton" style="display:none;position:absolute;top:1.2vw;right:20vw;background-color:#2C3E50">prestige</button>
 				<div id="prestige">
 					<div style="font-size:2.5vw;font-weight:bold;position:relative;bottom:8px;text-align:center">prestige</div>
-					current level: <span id="prestigeLevel">0</span>
-					<br>
-					current total nuts/sec: <span id="prestigeDamage">0</span>
-					<br>
-					prestige to gain a permanent <span id="prestigeGain">0</span>x nuts/sec increase
-					<br>
-
+					current level: <span id="prestigeLevel">0</span><br>
+					current total nuts/sec: <span id="prestigeDamage">0</span><br>
+					prestige to gain a permanent <span id="prestigeGain">0</span>x nuts/sec increase<br>
 					<button onclick="Prestige()">prestige</button>
 				</div>
 
@@ -214,7 +320,7 @@
 		<script type="text/javascript">
 		var url = window.location.pathname;
 		var page = url.substring(url.lastIndexOf('/') + 1);
-		if(page != "index.html"){
+		if(page != "index.html" && page != ""){
 			window.location.href = "index.html";
 		}
 		</script>
